@@ -44,7 +44,7 @@ export default function PublicNote({ note, error }: PublicNoteProps) {
           <div className="bg-primary p-2 rounded-lg mr-3">
             <BookText className="w-5 h-5 text-white" />
           </div>
-          <span className="font-bold text-xl tracking-tight text-foreground">Notes<span className="text-primary">App</span></span>
+          <span className="font-bold text-xl tracking-tight text-foreground">Notes App</span>
         </div>
 
         <div className="bg-background rounded-2xl shadow-xl shadow-zinc-200/20 dark:shadow-none border border-border overflow-hidden">

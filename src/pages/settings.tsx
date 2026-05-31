@@ -4,7 +4,6 @@ import { DashboardLayout } from '../layouts/DashboardLayout';
 import { Palette, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useRouter } from 'next/router';
-import { Skeleton } from '../components/ui/skeleton';
 import { useThemePalette } from '../contexts/ThemePaletteContext';
 
 const THEMES = [
@@ -34,7 +33,10 @@ export default function SettingsPage() {
   if (isLoading || !session) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-card">
-        <Skeleton className="w-12 h-12 rounded-full" />
+        <div className="flex flex-col items-center gap-3 animate-pulse">
+          <div className="w-12 h-12 bg-muted rounded-full" />
+          <div className="h-4 bg-muted rounded w-32" />
+        </div>
       </div>
     );
   }
@@ -64,10 +66,10 @@ export default function SettingsPage() {
                 <button
                   key={t.id}
                   onClick={() => setPalette(t.id)}
-                  className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${
+                  className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all hover:scale-[1.02] active:scale-[0.98] ${
                     palette === t.id 
-                      ? 'border-indigo-500 bg-primary/10' 
-                      : 'border-border hover:border-indigo-300 dark:hover:border-indigo-700'
+                      ? 'border-primary bg-primary/10' 
+                      : 'border-border hover:border-primary/50 dark:hover:border-primary/50'
                   }`}
                 >
                   <div className="flex items-center gap-3">

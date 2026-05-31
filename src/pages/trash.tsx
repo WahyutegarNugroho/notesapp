@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Head from 'next/head';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { Button } from '../components/ui/button';
-import { Loader2, Trash2, RotateCcw, BookText } from 'lucide-react';
+import { Loader2, Trash2, RotateCcw } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '../utils/apiFetch';
 import useSWR from 'swr';
@@ -63,13 +63,27 @@ export default function TrashPage() {
         </div>
 
         {isLoading ? (
-          <div className="flex justify-center items-center h-40">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <div className="space-y-3">
+            {[1,2,3].map(i => (
+              <div key={i} className="flex items-center justify-between p-4 bg-card border border-border rounded-lg animate-pulse">
+                <div className="flex-1 space-y-2">
+                  <div className="h-4 bg-muted rounded w-1/3" />
+                  <div className="h-3 bg-muted rounded w-1/4" />
+                </div>
+                <div className="flex gap-2 ml-4">
+                  <div className="h-8 w-20 bg-muted rounded-md" />
+                  <div className="h-8 w-28 bg-muted rounded-md" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : !notes || notes.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-40 text-muted-foreground">
-            <BookText className="w-10 h-10 mb-3 opacity-50" />
-            <p>Sampah kosong</p>
+          <div className="flex flex-col items-center justify-center h-60 text-muted-foreground">
+            <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
+              <Trash2 className="w-8 h-8 text-muted-foreground/50" />
+            </div>
+            <p className="font-medium text-foreground/60">Belum ada catatan yang dihapus</p>
+            <p className="text-sm mt-1">Catatan yang dihapus akan muncul di sini</p>
           </div>
         ) : (
           <div className="space-y-3">

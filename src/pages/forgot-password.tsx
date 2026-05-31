@@ -60,7 +60,7 @@ export default function ForgotPassword() {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-background py-8 px-4 shadow-xl shadow-zinc-200/20 dark:shadow-none sm:rounded-2xl sm:px-10 border border-border">
+        <div className="bg-background py-8 px-4 shadow-xl shadow-zinc-200/20 dark:shadow-zinc-900/50 dark:shadow-xl sm:rounded-2xl sm:px-10 border border-border">
           {isSent ? (
             <div className="text-center">
               <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-emerald-100 dark:bg-emerald-900/30 mb-6">
@@ -102,7 +102,7 @@ export default function ForgotPassword() {
               <div>
                 <Button 
                   type="submit" 
-                  className="w-full bg-primary hover:bg-primary/90 text-white shadow-md shadow-primary/20"
+                  className="w-full shadow-md shadow-primary/20"
                   disabled={isLoading}
                 >
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

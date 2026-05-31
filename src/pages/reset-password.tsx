@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 
 export default function ResetPassword() {
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -26,6 +27,10 @@ export default function ResetPassword() {
     e.preventDefault();
     if (password.length < 6) {
       toast.error('Kata sandi harus minimal 6 karakter.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      toast.error('Konfirmasi kata sandi tidak cocok.');
       return;
     }
 
@@ -63,7 +68,7 @@ export default function ResetPassword() {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-background py-8 px-4 shadow-xl shadow-zinc-200/20 dark:shadow-none sm:rounded-2xl sm:px-10 border border-border">
+        <div className="bg-background py-8 px-4 shadow-xl shadow-zinc-200/20 dark:shadow-zinc-900/50 dark:shadow-xl sm:rounded-2xl sm:px-10 border border-border">
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
               <Label htmlFor="password" className="block text-sm font-medium text-muted-foreground">
@@ -81,6 +86,23 @@ export default function ResetPassword() {
                 />
               </div>
               <p className="mt-2 text-xs text-zinc-500">Minimal 6 karakter.</p>
+            </div>
+
+            <div>
+              <Label htmlFor="confirm-password" className="block text-sm font-medium text-muted-foreground">
+                Konfirmasi Kata Sandi
+              </Label>
+              <div className="mt-2 relative">
+                <PasswordInput
+                  id="confirm-password"
+                  required
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className="w-full transition-shadow focus-visible:ring-ring"
+                  placeholder="••••••••"
+                  minLength={6}
+                />
+              </div>
             </div>
 
             <div>

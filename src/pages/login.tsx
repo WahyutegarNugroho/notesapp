@@ -7,7 +7,7 @@ import { PasswordInput } from '../components/ui/password-input';
 import { Label } from '../components/ui/label';
 import { Button } from '../components/ui/button';
 import { supabase } from '../services/supabase';
-import { Loader2 } from 'lucide-react';
+import { Loader2, OctagonX } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -42,8 +42,9 @@ export default function Login() {
       
       <form className="space-y-5" onSubmit={handleSubmit}>
         {error && (
-          <div className="bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 p-3 rounded-md text-sm border border-red-200 dark:border-red-900/50">
-            {error}
+          <div className="flex items-start gap-2 bg-destructive/10 text-destructive p-3 rounded-md text-sm border border-destructive/30 animate-in slide-in-from-top-2 fade-in-0 duration-200">
+            <OctagonX className="w-4 h-4 mt-0.5 shrink-0" />
+            <span>{error}</span>
           </div>
         )}
         <div className="space-y-4">

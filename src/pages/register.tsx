@@ -7,15 +7,27 @@ import { PasswordInput } from '../components/ui/password-input';
 import { Label } from '../components/ui/label';
 import { Button } from '../components/ui/button';
 import { supabase } from '../services/supabase';
-import { Loader2 } from 'lucide-react';
+import { Loader2, CheckCircle2 } from 'lucide-react';
 
 export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordStrength, setPasswordStrength] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+
+  const calculateStrength = (pwd: string) => {
+    let score = 0;
+    if (pwd.length >= 6) score += 20;
+    if (pwd.length >= 10) score += 15;
+    if (/[A-Z]/.test(pwd)) score += 20;
+    if (/[a-z]/.test(pwd)) score += 15;
+    if (/[0-9]/.test(pwd)) score += 15;
+    if (/[^A-Za-z0-9]/.test(pwd)) score += 15;
+    return Math.min(score, 100);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,15 +63,19 @@ export default function Register() {
       </Head>
       
       {success ? (
-        <div className="space-y-6">
-          <div className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 p-4 rounded-md text-sm border border-emerald-200 dark:border-emerald-900/50">
-            Pendaftaran berhasil! Silakan periksa kotak masuk email Anda untuk melakukan verifikasi, atau jika sistem diatur tanpa verifikasi email, Anda bisa langsung masuk.
+        <div className="space-y-6 animate-in zoom-in-95 fade-in-0 duration-300">
+          <div className="flex flex-col items-center text-center bg-primary/5 rounded-xl border border-primary/20 p-8">
+            <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mb-4">
+              <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
+            </div>
+            <h3 className="text-lg font-semibold text-foreground mb-2">Pendaftaran Berhasil</h3>
+            <p className="text-sm text-muted-foreground">
+              Silakan periksa kotak masuk email Anda untuk verifikasi. Jika sudah terverifikasi, silakan masuk.
+            </p>
           </div>
-          <div className="text-center">
-            <Link href="/login" className="font-semibold text-primary hover:underline">
-              Menuju halaman Masuk
-            </Link>
-          </div>
+          <Link href="/login" className="block text-center font-semibold text-primary hover:underline text-sm">
+            Menuju halaman Masuk →
+          </Link>
         </div>
       ) : (
         <form className="space-y-5" onSubmit={handleSubmit}>
@@ -104,8 +120,32 @@ export default function Register() {
                 minLength={6}
                 placeholder="••••••••"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setPasswordStrength(calculateStrength(e.target.value));
+                }}
               />
+              {password && (
+                <div className="mt-2 space-y-1">
+                  <div className="flex gap-1 h-1">
+                    <div className={`flex-1 rounded-full transition-all ${
+                      passwordStrength < 30 ? 'bg-red-500' : passwordStrength < 60 ? 'bg-amber-500' : 'bg-emerald-500'
+                    }`} />
+                    <div className={`flex-1 rounded-full transition-all ${passwordStrength >= 30 ? (
+                      passwordStrength < 60 ? 'bg-amber-500' : 'bg-emerald-500'
+                    ) : 'bg-muted'}`} />
+                    <div className={`flex-1 rounded-full transition-all ${passwordStrength >= 60 ? (
+                      passwordStrength < 85 ? 'bg-emerald-400' : 'bg-emerald-500'
+                    ) : 'bg-muted'}`} />
+                    <div className={`flex-1 rounded-full transition-all ${passwordStrength >= 85 ? 'bg-emerald-500' : 'bg-muted'}`} />
+                  </div>
+                  <p className={`text-xs ${
+                    passwordStrength < 30 ? 'text-red-500' : passwordStrength < 60 ? 'text-amber-500' : 'text-emerald-500'
+                  }`}>
+                    {passwordStrength < 30 ? 'Lemah' : passwordStrength < 60 ? 'Sedang' : passwordStrength < 85 ? 'Kuat' : 'Sangat Kuat'}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 

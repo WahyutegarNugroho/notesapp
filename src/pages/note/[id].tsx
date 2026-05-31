@@ -36,8 +36,20 @@ export default function NoteDetail() {
   if (authLoading || isFetching) {
     return (
       <DashboardLayout>
-        <div className="flex items-center justify-center h-full min-h-[50vh]">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <div className="flex flex-col h-full bg-card p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full space-y-6 animate-pulse">
+          <div className="h-10 bg-muted rounded w-3/4" />
+          <div className="h-4 bg-muted rounded w-1/4" />
+          <div className="flex gap-4">
+            <div className="h-8 bg-muted rounded w-32" />
+            <div className="h-8 bg-muted rounded w-32" />
+          </div>
+          <div className="space-y-3 mt-4">
+            <div className="h-3 bg-muted rounded w-full" />
+            <div className="h-3 bg-muted rounded w-full" />
+            <div className="h-3 bg-muted rounded w-5/6" />
+            <div className="h-3 bg-muted rounded w-4/5" />
+            <div className="h-3 bg-muted rounded w-3/4" />
+          </div>
         </div>
       </DashboardLayout>
     );
@@ -274,7 +286,7 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
               <Button
                 size="sm"
                 variant={isPublic ? "default" : "outline"}
-                className={isPublic ? "bg-emerald-600 hover:bg-emerald-700 text-white" : ""}
+                className={isPublic ? "bg-primary hover:bg-primary/90 text-primary-foreground" : ""}
                 onClick={togglePublicStatus}
               >
                 {isPublic ? <Globe className="w-4 h-4 mr-2" /> : <Lock className="w-4 h-4 mr-2" />}
@@ -302,21 +314,21 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
           </div>
 
           {isPublic && (
-            <div className="mt-3 p-2 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-md flex items-center justify-between text-sm">
-              <span className="text-emerald-800 dark:text-emerald-300">Catatan ini dapat diakses oleh publik.</span>
+            <div className="mt-3 p-2 bg-primary/5 dark:bg-primary/10 border border-primary/20 dark:border-primary/30 rounded-md flex items-center justify-between text-sm">
+              <span className="text-primary dark:text-primary">Catatan ini dapat diakses oleh publik.</span>
               <div className="flex items-center gap-2">
                 <a
                   href={`/p/${publicSlug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
+                  className="text-primary dark:text-primary hover:underline font-medium"
                 >
                   Lihat Halaman
                 </a>
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="h-7 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-800/50"
+                  className="h-7 text-primary dark:text-primary hover:bg-primary/10 dark:hover:bg-primary/20"
                   onClick={() => {
                     navigator.clipboard.writeText(`${window.location.origin}/p/${publicSlug}`);
                     toast.success('Tautan disalin ke clipboard');
@@ -339,6 +351,10 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
                 placeholder="Judul Catatan..."
                 className="w-full text-3xl sm:text-4xl font-bold bg-transparent border-none outline-none text-foreground placeholder-zinc-300 dark:placeholder-zinc-700"
               />
+            </div>
+            <div className="flex items-center gap-2 text-xs text-muted-foreground -mt-3 mb-2">
+              <span className={`inline-block w-1.5 h-1.5 rounded-full ${isSaving ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`} />
+              {isSaving ? 'Menyimpan...' : 'Tersimpan'}
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm mb-6 pb-6 border-b border-border">

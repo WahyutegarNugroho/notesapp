@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '../contexts/AuthContext';
-import { Skeleton } from '../components/ui/skeleton';
 import { BookText } from 'lucide-react';
 
 export const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -16,8 +15,23 @@ export const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-card">
-        <Skeleton className="w-12 h-12 rounded-full" />
+      <div className="min-h-screen flex items-center justify-center bg-card p-8">
+        <div className="w-full max-w-4xl flex gap-8 animate-pulse">
+          <div className="hidden sm:block sm:w-1/2 space-y-4">
+            <div className="h-12 w-12 bg-muted rounded-lg" />
+            <div className="h-6 bg-muted rounded w-3/4" />
+            <div className="h-6 bg-muted rounded w-1/2" />
+            <div className="h-4 bg-muted rounded w-full" />
+            <div className="h-4 bg-muted rounded w-5/6" />
+          </div>
+          <div className="flex-1 space-y-4">
+            <div className="h-4 bg-muted rounded w-1/3" />
+            <div className="h-10 bg-muted rounded w-full" />
+            <div className="h-4 bg-muted rounded w-1/3" />
+            <div className="h-10 bg-muted rounded w-full" />
+            <div className="h-10 bg-muted rounded w-full" />
+          </div>
+        </div>
       </div>
     );
   }
@@ -31,8 +45,8 @@ export const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/20 to-purple-800/20" />
         <div className="relative z-10">
           <BookText className="h-16 w-16 text-indigo-400 mb-6" />
-          <h1 className="text-4xl font-extrabold text-white mb-4 tracking-tight">Catat Setiap Ide. <br /> Kapanpun, Di manapun.</h1>
-          <p className="text-zinc-400 text-lg max-w-md">Notes App membantu Anda mengorganisir pemikiran dengan antarmuka yang bersih, cepat, dan aman secara default.</p>
+          <h1 className="text-4xl font-extrabold text-white mb-4 tracking-tight">Catatan Anda, <br /> Aman & Tertata.</h1>
+          <p className="text-zinc-400 text-lg max-w-md">Buat catatan, atur dengan folder dan tag, dan akses dari mana saja. Cepat, aman, dan gratis.</p>
         </div>
       </div>
       

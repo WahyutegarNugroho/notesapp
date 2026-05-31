@@ -15,7 +15,9 @@ export default function App({ Component, pageProps }: AppProps) {
     >
       <ThemePaletteProvider>
         <AuthProvider>
-          <Component {...pageProps} />
+          <div className="animate-in fade-in-0 duration-300">
+            <Component {...pageProps} />
+          </div>
           <Toaster position="top-right" richColors />
         </AuthProvider>
       </ThemePaletteProvider>

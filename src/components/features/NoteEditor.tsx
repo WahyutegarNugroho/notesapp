@@ -170,7 +170,7 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
             className={`inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 text-sm font-medium rounded-md cursor-pointer transition-colors border ${
               isUploading 
                 ? 'text-zinc-400 bg-zinc-100 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700' 
-                : 'text-indigo-700 bg-indigo-50 border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/20 dark:hover:bg-indigo-500/20'
+                : 'text-secondary-foreground bg-secondary border-secondary hover:bg-secondary/80 dark:bg-secondary dark:text-secondary-foreground dark:border-secondary dark:hover:bg-secondary/80'
             }`}
           >
             {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Paperclip className="w-4 h-4" />}

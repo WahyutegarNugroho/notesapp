@@ -32,7 +32,7 @@ export default function Welcome() {
             <div className="bg-primary p-2 rounded-lg">
               <BookText className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-xl tracking-tight text-foreground">Notes<span className="text-primary">App</span></span>
+            <span className="font-bold text-xl tracking-tight text-foreground">Notes App</span>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
@@ -56,11 +56,11 @@ export default function Welcome() {
         </Badge>
         
         <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight text-foreground max-w-4xl mb-8 leading-tight">
-          Tempat Terbaik Untuk Menyimpan <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500">Ide Brilian</span> Anda.
+          Menulis, Mengelola, dan Berbagi Catatan <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500">Tanpa Hambatan</span>.
         </h1>
         
         <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed">
-          Ruang kerja digital yang dirancang untuk kecepatan dan kesederhanaan. Tulis catatan, lampirkan gambar, sematkan tag, dan akses dari mana saja. Tanpa batas.
+          Bikin catatan, atur dengan folder dan tag, lampirkan media, dan bagikan ke publik. Semua dalam satu tempat, aman, dan bisa diakses dari mana pun.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -69,7 +69,7 @@ export default function Welcome() {
               Coba Sekarang Gratis <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </Link>
-          <p className="text-sm text-zinc-500 mt-4 sm:mt-0 sm:ml-4">Tidak perlu kartu kredit.</p>
+
         </div>
       </section>
 
@@ -77,25 +77,25 @@ export default function Welcome() {
       <section className="py-20 bg-background border-t border-border">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Fitur Skala Enterprise</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-4">Fitur yang Anda Butuhkan</h2>
             <p className="text-muted-foreground">Dirancang untuk alur kerja modern dengan performa tinggi.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <FeatureCard 
               icon={<Zap className="w-6 h-6 text-amber-500" />}
-              title="Performa Instan"
-              description="Dibangun dengan teknologi SWR dan Edge Network. Perpindahan halaman instan tanpa loading berlebih."
+              title="Cepat & Ringan"
+              description="Pencarian instan, infinite scroll, dan auto-save. Fokus menulis tanpa gangguan loading."
             />
             <FeatureCard 
               icon={<Shield className="w-6 h-6 text-emerald-500" />}
-              title="Keamanan Terjamin"
-              description="Data Anda dilindungi oleh arsitektur Supabase yang aman dan validasi end-to-end yang solid."
+              title="Privasi Terjaga"
+              description="Data Anda diamankan dengan Supabase Auth dan validasi ketat. Hanya Anda yang punya akses ke catatan pribadi."
             />
             <FeatureCard 
               icon={<Tags className="w-6 h-6 text-primary" />}
-              title="Tag & Media Cerdas"
-              description="Kelompokkan ide Anda dengan tag pintar dan simpan lampiran gambar maupun video dalam satu tempat."
+              title="Organisir dengan Tag & Media"
+              description="Kelompokkan catatan dengan tag, lampirkan gambar atau video, dan cari semuanya dari satu tempat."
             />
           </div>
         </div>

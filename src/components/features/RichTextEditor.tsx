@@ -46,7 +46,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         onClick={() => editor.chain().focus().toggleBold().run()}
         disabled={!editor.can().chain().focus().toggleBold().run()}
         className={`p-2 rounded-md transition-colors ${editor.isActive('bold') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
-        title="Bold"
+        title="Tebal (Ctrl+B)"
       >
         <Bold className="w-4 h-4" />
       </button>
@@ -55,7 +55,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         onClick={() => editor.chain().focus().toggleItalic().run()}
         disabled={!editor.can().chain().focus().toggleItalic().run()}
         className={`p-2 rounded-md transition-colors ${editor.isActive('italic') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
-        title="Italic"
+        title="Miring (Ctrl+I)"
       >
         <Italic className="w-4 h-4" />
       </button>
@@ -64,7 +64,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         onClick={() => editor.chain().focus().toggleStrike().run()}
         disabled={!editor.can().chain().focus().toggleStrike().run()}
         className={`p-2 rounded-md transition-colors ${editor.isActive('strike') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
-        title="Strikethrough"
+        title="Coret (Ctrl+Shift+X)"
       >
         <Strikethrough className="w-4 h-4" />
       </button>
@@ -73,7 +73,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         type="button"
         onClick={() => editor.chain().focus().toggleBulletList().run()}
         className={`p-2 rounded-md transition-colors ${editor.isActive('bulletList') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
-        title="Bullet List"
+        title="Daftar (Ctrl+Shift+8)"
       >
         <List className="w-4 h-4" />
       </button>
@@ -81,7 +81,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         type="button"
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
         className={`p-2 rounded-md transition-colors ${editor.isActive('orderedList') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
-        title="Numbered List"
+        title="Daftar Angka (Ctrl+Shift+7)"
       >
         <ListOrdered className="w-4 h-4" />
       </button>
@@ -89,7 +89,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         type="button"
         onClick={() => editor.chain().focus().toggleTaskList().run()}
         className={`p-2 rounded-md transition-colors ${editor.isActive('taskList') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
-        title="To-Do List"
+        title="Tugas"
       >
         <CheckSquare className="w-4 h-4" />
       </button>

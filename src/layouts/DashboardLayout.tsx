@@ -131,7 +131,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         <div className="bg-primary p-2 rounded-lg">
           <BookText className="w-5 h-5 text-white" />
         </div>
-        <span className="font-bold text-xl tracking-tight text-foreground">Notes<span className="text-primary">App</span></span>
+        <span className="font-bold text-xl tracking-tight text-foreground">Notes App</span>
       </div>
       
       <div className="flex-1 overflow-y-auto py-6 px-4">
@@ -139,7 +139,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <Link href="/dashboard">
             <span className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
               router.pathname === '/dashboard' 
-                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300' 
+                ? 'bg-accent text-accent-foreground dark:bg-accent dark:text-accent-foreground' 
                 : 'text-zinc-600 hover:bg-zinc-100 hover:text-foreground dark:hover:bg-zinc-900 dark:hover:text-zinc-50'
             }`}>
               <BookText className="w-4 h-4" />
@@ -149,7 +149,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <Link href="/settings">
             <span className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
               router.pathname === '/settings' 
-                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300' 
+                ? 'bg-accent text-accent-foreground dark:bg-accent dark:text-accent-foreground' 
                 : 'text-zinc-600 hover:bg-zinc-100 hover:text-foreground dark:hover:bg-zinc-900 dark:hover:text-zinc-50'
             }`}>
               <Settings className="w-4 h-4" />
@@ -159,7 +159,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <Link href="/trash">
             <span className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
               router.pathname === '/trash' 
-                ? 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300' 
+                ? 'bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive' 
                 : 'text-zinc-600 hover:bg-zinc-100 hover:text-foreground dark:hover:bg-zinc-900 dark:hover:text-zinc-50'
             }`}>
               <Trash2 className="w-4 h-4" />
@@ -198,7 +198,16 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 <Loader2 className="w-3 h-3 animate-spin" /> Memuat...
               </div>
             ) : folders.length === 0 && !isCreatingFolder ? (
-              <p className="px-3 py-2 text-xs text-zinc-500">Belum ada folder.</p>
+              <div className="flex flex-col items-center px-3 py-6 text-center">
+                <FolderIcon className="w-8 h-8 text-muted-foreground/40 mb-2" />
+                <p className="text-xs text-muted-foreground">Belum ada folder</p>
+                <button 
+                  onClick={() => setIsCreatingFolder(true)} 
+                  className="text-xs text-primary hover:underline mt-2"
+                >
+                  Buat folder baru
+                </button>
+              </div>
             ) : (
               folders.map(folder => renderFolderItem(folder))
             )}
@@ -246,7 +255,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       {/* Mobile Sidebar Overlay */}
       {isMobileMenuOpen && (
         <div 
-          className="fixed inset-0 bg-zinc-900/50 z-40 lg:hidden backdrop-blur-sm"
+          className="fixed inset-0 bg-zinc-900/50 z-40 lg:hidden backdrop-blur-sm animate-in fade-in-0 duration-200"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
@@ -267,7 +276,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
             <div className="bg-primary p-1.5 rounded-md">
               <BookText className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold tracking-tight text-foreground">Notes<span className="text-primary">App</span></span>
+            <span className="font-bold tracking-tight text-foreground">Notes App</span>
           </div>
           <button 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

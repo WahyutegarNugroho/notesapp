@@ -21,14 +21,14 @@ export const NoteCard: React.FC<NoteCardProps> = ({ note, onClick }) => {
       className="cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col group overflow-hidden border-border bg-background/60 backdrop-blur-md"
     >
       <CardHeader className="pb-3">
-        <CardTitle className="text-xl leading-tight line-clamp-2 group-hover:text-primary dark:group-hover:text-indigo-400 transition-colors">
+        <CardTitle className="text-xl leading-tight line-clamp-2 group-hover:text-primary dark:group-hover:text-primary transition-colors">
           {note.title}
         </CardTitle>
       </CardHeader>
       
       <CardContent className="flex-grow pb-4">
         <p className="text-sm text-muted-foreground line-clamp-3 mb-4 leading-relaxed">
-          {note.content ? note.content.replace(/<[^>]+>/g, '') : <span className="italic opacity-60">Tidak ada deskripsi</span>}
+          {note.content ? note.content.replace(/<[^>]+>/g, '') : <span className="italic opacity-60">Tidak ada isi catatan</span>}
         </p>
 
         {(hasImages || hasVideos) && (

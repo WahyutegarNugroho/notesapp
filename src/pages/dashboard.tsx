@@ -9,7 +9,7 @@ import { NoteEditor } from '../components/features/NoteEditor';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { Plus, Search, BookText, Loader2 } from 'lucide-react';
+import { Plus, Search, BookText } from 'lucide-react';
 import { TagBadge } from '../components/features/TagBadge';
 
 export default function Dashboard() {
@@ -95,25 +95,29 @@ export default function Dashboard() {
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col overflow-hidden pb-10">
           {isLoading && notes.length === 0 ? (
-            <div className="flex justify-center items-center h-full">
-              <div className="flex flex-col items-center text-zinc-400">
-                <Loader2 className="w-10 h-10 animate-spin mb-4 text-primary" />
-                <p>Memuat catatan Anda...</p>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5">
+              {[1,2,3].map(i => (
+                <div key={i} className="rounded-xl bg-card border border-border p-4 space-y-3 animate-pulse">
+                  <div className="h-5 bg-muted rounded w-3/4" />
+                  <div className="h-3 bg-muted rounded w-full" />
+                  <div className="h-3 bg-muted rounded w-5/6" />
+                  <div className="h-3 bg-muted rounded w-2/3" />
+                </div>
+              ))}
             </div>
           ) : filteredNotes.length === 0 ? (
             <div className="flex-1 text-center flex flex-col items-center justify-center bg-background/50 rounded-2xl border border-dashed border-border p-8 shadow-sm">
               <div className="bg-primary/10 p-5 rounded-full mb-5">
                 <BookText className="h-10 w-10 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground">Tidak ada catatan</h3>
+              <h3 className="text-xl font-semibold text-foreground">Belum ada catatan</h3>
               <p className="mt-2 text-sm text-muted-foreground max-w-sm">
-                {searchQuery || activeTag ? 'Tidak ada yang cocok dengan kriteria filter Anda.' : 'Mulai tuangkan ide brilian Anda dalam catatan pertama Anda!'}
+                {searchQuery || activeTag ? 'Coba ubah kata kunci atau filter tag yang dipilih.' : 'Mulai dari sini — buat catatan pertama Anda!'}
               </p>
               {!(searchQuery || activeTag) && (
                 <div className="mt-8">
                   <Button onClick={() => setIsEditorOpen(true)} className="bg-primary hover:bg-primary/90 text-white rounded-xl px-6 py-5">
-                    <Plus className="w-5 h-5 mr-2" /> Buat Catatan Sekarang
+                    <Plus className="w-5 h-5 mr-2" /> Buat Catatan Baru
                   </Button>
                 </div>
               )}
@@ -121,12 +125,13 @@ export default function Dashboard() {
           ) : (
             <div className="flex-1 overflow-y-auto custom-scrollbar pr-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 auto-rows-max">
-                {filteredNotes.map(note => (
-                  <NoteCard 
-                    key={note.id} 
-                    note={note} 
-                    onClick={() => router.push(`/note/${note.id}`)} 
-                  />
+                {filteredNotes.map((note, index) => (
+                  <div key={note.id} className="animate-card-enter" style={{ animationDelay: `${index * 0.05}s` }}>
+                    <NoteCard 
+                      note={note} 
+                      onClick={() => router.push(`/note/${note.id}`)} 
+                    />
+                  </div>
                 ))}
               </div>
               
