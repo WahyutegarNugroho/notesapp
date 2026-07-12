@@ -1,4 +1,4 @@
-# ElevenLabs Design System
+# Folio Design System
 
 > A voice-AI brand whose marketing surfaces read like a quietly editorial print magazine.
 

@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { useThemePalette } from '../contexts/ThemePaletteContext';
 
 const THEMES = [
-  { id: 'default', name: 'ElevenLabs', color: '#292524' },
+  { id: 'default', name: 'Folio', color: '#292524' },
   { id: 'dracula', name: 'Dracula', color: '#2d2d3a' },
   { id: 'nord', name: 'Nord', color: '#4c5a6a' },
   { id: 'sepia', name: 'Sepia', color: '#6b5a48' },
