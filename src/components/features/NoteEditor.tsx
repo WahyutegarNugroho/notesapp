@@ -115,7 +115,7 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
               <button
                 type="button"
                 onClick={() => removeTag(tag)}
-                className="text-zinc-500 hover:text-red-500 focus:outline-none"
+                className="text-muted-soft hover:text-semantic-error focus:outline-none"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -123,7 +123,7 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
           ))}
         </div>
         <div className="relative">
-          <TagIcon className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
+          <TagIcon className="absolute left-3 top-2.5 h-4 w-4 text-muted-soft" />
           <Input
             id="tags"
             placeholder="Tambah tag baru..."
@@ -141,11 +141,11 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {pendingFiles.map((file, i) => (
               <div key={i} className="relative group overflow-hidden rounded-md border border-border bg-card flex items-center justify-center p-4">
-                <span className="text-xs text-center text-zinc-500 truncate w-full">{file.name}</span>
+                <span className="text-xs text-center text-body truncate w-full">{file.name}</span>
                 <button
                   type="button"
                   onClick={() => removePendingFile(i)}
-                  className="absolute top-1 right-1 bg-red-500/90 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-red-600 hover:scale-110"
+                  className="absolute top-1 right-1 bg-semantic-error/90 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-semantic-error hover:scale-110"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -169,8 +169,8 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
             htmlFor="file-upload"
             className={`inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 text-sm font-medium rounded-md cursor-pointer transition-colors border ${
               isUploading 
-                ? 'text-zinc-400 bg-zinc-100 border-zinc-200 dark:bg-zinc-800 dark:border-zinc-700' 
-                : 'text-secondary-foreground bg-secondary border-secondary hover:bg-secondary/80 dark:bg-secondary dark:text-secondary-foreground dark:border-secondary dark:hover:bg-secondary/80'
+                ? 'text-muted-soft bg-surface-strong border-hairline' 
+                : 'text-secondary-foreground bg-secondary border-secondary hover:bg-secondary/80'
             }`}
           >
             {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Paperclip className="w-4 h-4" />}

@@ -64,29 +64,29 @@ export default function Register() {
       
       {success ? (
         <div className="space-y-6 animate-in zoom-in-95 fade-in-0 duration-300">
-          <div className="flex flex-col items-center text-center bg-primary/5 rounded-xl border border-primary/20 p-8">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mb-4">
-              <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
+          <div className="flex flex-col items-center text-center bg-surface-strong rounded-xl p-8">
+            <div className="w-16 h-16 rounded-full bg-semantic-success/10 flex items-center justify-center mb-4">
+              <CheckCircle2 className="w-8 h-8 text-semantic-success" />
             </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">Pendaftaran Berhasil</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="text-lg font-semibold text-ink mb-2">Pendaftaran Berhasil</h3>
+            <p className="text-sm text-body">
               Silakan periksa kotak masuk email Anda untuk verifikasi. Jika sudah terverifikasi, silakan masuk.
             </p>
           </div>
-          <Link href="/login" className="block text-center font-semibold text-primary hover:underline text-sm">
+          <Link href="/login" className="block text-center font-semibold text-ink hover:underline text-sm">
             Menuju halaman Masuk →
           </Link>
         </div>
       ) : (
         <form className="space-y-5" onSubmit={handleSubmit}>
           {error && (
-            <div className="bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 p-3 rounded-md text-sm border border-red-200 dark:border-red-900/50">
+            <div className="bg-semantic-error/10 text-semantic-error p-3 rounded-md text-sm border border-semantic-error/30">
               {error}
             </div>
           )}
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Nama Lengkap</Label>
+              <Label htmlFor="name" className="text-body">Nama Lengkap</Label>
               <Input
                 id="name"
                 name="name"
@@ -98,7 +98,7 @@ export default function Register() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email-address">Email</Label>
+              <Label htmlFor="email-address" className="text-body">Email</Label>
               <Input
                 id="email-address"
                 name="email"
@@ -111,7 +111,7 @@ export default function Register() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Kata Sandi <span className="text-zinc-400 font-normal">(Min. 6 karakter)</span></Label>
+              <Label htmlFor="password" className="text-body">Kata Sandi <span className="text-muted-soft font-normal">(Min. 6 karakter)</span></Label>
               <PasswordInput
                 id="password"
                 name="password"
@@ -129,18 +129,18 @@ export default function Register() {
                 <div className="mt-2 space-y-1">
                   <div className="flex gap-1 h-1">
                     <div className={`flex-1 rounded-full transition-all ${
-                      passwordStrength < 30 ? 'bg-red-500' : passwordStrength < 60 ? 'bg-amber-500' : 'bg-emerald-500'
+                      passwordStrength < 30 ? 'bg-semantic-error' : passwordStrength < 60 ? 'bg-muted' : 'bg-semantic-success'
                     }`} />
                     <div className={`flex-1 rounded-full transition-all ${passwordStrength >= 30 ? (
-                      passwordStrength < 60 ? 'bg-amber-500' : 'bg-emerald-500'
-                    ) : 'bg-muted'}`} />
+                      passwordStrength < 60 ? 'bg-muted' : 'bg-semantic-success'
+                    ) : 'bg-hairline'}`} />
                     <div className={`flex-1 rounded-full transition-all ${passwordStrength >= 60 ? (
-                      passwordStrength < 85 ? 'bg-emerald-400' : 'bg-emerald-500'
-                    ) : 'bg-muted'}`} />
-                    <div className={`flex-1 rounded-full transition-all ${passwordStrength >= 85 ? 'bg-emerald-500' : 'bg-muted'}`} />
+                      passwordStrength < 85 ? 'bg-muted' : 'bg-semantic-success'
+                    ) : 'bg-hairline'}`} />
+                    <div className={`flex-1 rounded-full transition-all ${passwordStrength >= 85 ? 'bg-semantic-success' : 'bg-hairline'}`} />
                   </div>
                   <p className={`text-xs ${
-                    passwordStrength < 30 ? 'text-red-500' : passwordStrength < 60 ? 'text-amber-500' : 'text-emerald-500'
+                    passwordStrength < 30 ? 'text-semantic-error' : passwordStrength < 60 ? 'text-muted' : 'text-semantic-success'
                   }`}>
                     {passwordStrength < 30 ? 'Lemah' : passwordStrength < 60 ? 'Sedang' : passwordStrength < 85 ? 'Kuat' : 'Sangat Kuat'}
                   </p>
@@ -150,15 +150,15 @@ export default function Register() {
           </div>
 
           <div className="pt-2">
-            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white" disabled={isLoading}>
+            <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {isLoading ? 'Memproses...' : 'Daftar Akun'}
             </Button>
           </div>
           
-          <div className="text-center text-sm text-muted-foreground pt-2">
+          <div className="text-center text-sm text-body pt-2">
             Sudah punya akun?{' '}
-            <Link href="/login" className="font-semibold text-primary hover:underline">
+            <Link href="/login" className="font-semibold text-ink hover:underline">
               Masuk di sini
             </Link>
           </div>

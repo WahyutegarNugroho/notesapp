@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { useThemePalette } from '../contexts/ThemePaletteContext';
 
 const THEMES = [
-  { id: 'default', name: 'Default', color: '#6366f1' },
+  { id: 'default', name: 'ElevenLabs', color: '#292524' },
   { id: 'dracula', name: 'Dracula', color: '#bd93f9' },
   { id: 'nord', name: 'Nord', color: '#88c0d0' },
   { id: 'sepia', name: 'Sepia', color: '#d4a373' },
@@ -74,7 +74,7 @@ export default function SettingsPage() {
                 >
                   <div className="flex items-center gap-3">
                     <div 
-                      className="w-6 h-6 rounded-full border border-zinc-300 shadow-inner" 
+                      className="w-6 h-6 rounded-full border border-hairline-strong shadow-inner" 
                       style={{ backgroundColor: t.color }}
                     />
                     <span className={`font-medium ${palette === t.id ? 'text-primary' : 'text-muted-foreground'}`}>

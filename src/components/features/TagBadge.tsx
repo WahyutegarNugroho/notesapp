@@ -10,11 +10,11 @@ interface TagBadgeProps {
 export const TagBadge: React.FC<TagBadgeProps> = ({ name, onClick, isActive }) => {
   return (
     <Badge
-      variant={isActive ? "default" : "secondary"}
+      variant={isActive ? "default" : "outline"}
       onClick={onClick}
-      className={`transition-colors ${onClick ? 'cursor-pointer hover:bg-primary hover:text-white dark:hover:bg-primary' : ''}`}
+      className={`transition-colors text-xs font-semibold tracking-wider uppercase ${onClick ? 'cursor-pointer hover:bg-ink hover:text-on-primary' : ''}`}
     >
-      #{name}
+      {name}
     </Badge>
   );
 };

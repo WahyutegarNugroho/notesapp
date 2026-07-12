@@ -37,38 +37,36 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-card flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-canvas flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <Head>
         <title>Lupa Kata Sandi | Notes App</title>
       </Head>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center mb-6">
-          <div className="bg-primary p-3 rounded-xl shadow-lg shadow-primary/20">
-            <BookText className="w-8 h-8 text-white" />
-          </div>
+          <BookText className="w-10 h-10 text-ink" />
         </div>
-        <h2 className="text-center text-3xl font-extrabold text-foreground tracking-tight">
+        <h2 className="text-center font-heading text-4xl font-light text-ink tracking-tight">
           Pulihkan Akun Anda
         </h2>
-        <p className="mt-2 text-center text-sm text-muted-foreground">
+        <p className="mt-2 text-center text-sm text-body">
           Atau{' '}
-          <Link href="/login" className="font-medium text-primary hover:text-primary transition-colors">
+          <Link href="/login" className="font-medium text-ink hover:underline">
             kembali ke halaman masuk
           </Link>
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-background py-8 px-4 shadow-xl shadow-zinc-200/20 dark:shadow-zinc-900/50 dark:shadow-xl sm:rounded-2xl sm:px-10 border border-border">
+        <div className="bg-surface-card py-8 px-4 sm:rounded-xl sm:px-10 border border-hairline shadow-card">
           {isSent ? (
             <div className="text-center">
-              <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-emerald-100 dark:bg-emerald-900/30 mb-6">
-                <CheckCircle2 className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
+              <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-semantic-success/10 mb-6">
+                <CheckCircle2 className="h-8 w-8 text-semantic-success" />
               </div>
-              <h3 className="text-lg font-medium text-foreground mb-2">Periksa Email Anda</h3>
-              <p className="text-sm text-muted-foreground mb-6">
-                Kami telah mengirimkan tautan untuk mengatur ulang kata sandi ke <span className="font-semibold text-muted-foreground">{email}</span>
+              <h3 className="text-lg font-medium text-ink mb-2">Periksa Email Anda</h3>
+              <p className="text-sm text-body mb-6">
+                Kami telah mengirimkan tautan untuk mengatur ulang kata sandi ke <span className="font-semibold text-ink">{email}</span>
               </p>
               <Link href="/login">
                 <Button className="w-full" variant="outline">
@@ -78,12 +76,12 @@ export default function ForgotPassword() {
             </div>
           ) : (
             <form className="space-y-6" onSubmit={handleSubmit}>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-body">
                 Masukkan alamat email yang terdaftar, dan kami akan mengirimkan instruksi untuk mengatur ulang kata sandi Anda.
               </p>
               
               <div>
-                <Label htmlFor="email" className="block text-sm font-medium text-muted-foreground">
+                <Label htmlFor="email" className="block text-sm font-medium text-body">
                   Alamat Email
                 </Label>
                 <div className="mt-2 relative">
@@ -93,7 +91,6 @@ export default function ForgotPassword() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full transition-shadow focus-visible:ring-ring"
                     placeholder="nama@email.com"
                   />
                 </div>
@@ -102,7 +99,7 @@ export default function ForgotPassword() {
               <div>
                 <Button 
                   type="submit" 
-                  className="w-full shadow-md shadow-primary/20"
+                  className="w-full"
                   disabled={isLoading}
                 >
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

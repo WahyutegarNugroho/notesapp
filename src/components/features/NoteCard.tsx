@@ -18,29 +18,29 @@ export const NoteCard: React.FC<NoteCardProps> = ({ note, onClick }) => {
   return (
     <Card 
       onClick={onClick}
-      className="cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col group overflow-hidden border-border bg-background/60 backdrop-blur-md"
+      className="cursor-pointer hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col group"
     >
       <CardHeader className="pb-3">
-        <CardTitle className="text-xl leading-tight line-clamp-2 group-hover:text-primary dark:group-hover:text-primary transition-colors">
+        <CardTitle className="font-heading text-2xl font-light leading-tight line-clamp-2 text-ink group-hover:text-ink transition-colors">
           {note.title}
         </CardTitle>
       </CardHeader>
       
       <CardContent className="flex-grow pb-4">
-        <p className="text-sm text-muted-foreground line-clamp-3 mb-4 leading-relaxed">
-          {note.content ? note.content.replace(/<[^>]+>/g, '') : <span className="italic opacity-60">Tidak ada isi catatan</span>}
+        <p className="text-body text-sm leading-relaxed line-clamp-3 mb-4">
+          {note.content ? note.content.replace(/<[^>]+>/g, '') : <span className="italic text-muted-soft">Tidak ada isi catatan</span>}
         </p>
 
         {(hasImages || hasVideos) && (
-          <div className="flex items-center gap-3 text-xs font-medium text-muted-foreground mb-4">
+          <div className="flex items-center gap-3 text-xs font-medium text-body mb-4">
             {hasImages && (
-              <span className="flex items-center gap-1.5 bg-muted px-2 py-1 rounded-md">
-                <ImageIcon className="w-3.5 h-3.5 text-primary" /> Gambar
+              <span className="flex items-center gap-1.5 bg-surface-strong px-2 py-1 rounded-pill">
+                <ImageIcon className="w-3.5 h-3.5 text-ink" /> Gambar
               </span>
             )}
             {hasVideos && (
-              <span className="flex items-center gap-1.5 bg-muted px-2 py-1 rounded-md">
-                <Video className="w-3.5 h-3.5 text-rose-500" /> Video
+              <span className="flex items-center gap-1.5 bg-surface-strong px-2 py-1 rounded-pill">
+                <Video className="w-3.5 h-3.5 text-ink" /> Video
               </span>
             )}
           </div>
@@ -55,7 +55,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({ note, onClick }) => {
         )}
       </CardContent>
 
-      <CardFooter className="pt-0 pb-4 text-[11px] text-muted-foreground font-medium">
+      <CardFooter className="pt-0 pb-4 text-xs text-muted-soft">
         {format(new Date(note.created_at), 'd MMM yyyy, HH:mm', { locale: id })}
       </CardFooter>
     </Card>

@@ -51,27 +51,25 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-card flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-canvas flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <Head>
         <title>Ubah Kata Sandi | Notes App</title>
       </Head>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center mb-6">
-          <div className="bg-primary p-3 rounded-xl shadow-lg shadow-primary/20">
-            <BookText className="w-8 h-8 text-white" />
-          </div>
+          <BookText className="w-10 h-10 text-ink" />
         </div>
-        <h2 className="text-center text-3xl font-extrabold text-foreground tracking-tight">
+        <h2 className="text-center font-heading text-4xl font-light text-ink tracking-tight">
           Kata Sandi Baru
         </h2>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-background py-8 px-4 shadow-xl shadow-zinc-200/20 dark:shadow-zinc-900/50 dark:shadow-xl sm:rounded-2xl sm:px-10 border border-border">
+        <div className="bg-surface-card py-8 px-4 sm:rounded-xl sm:px-10 border border-hairline shadow-card">
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
-              <Label htmlFor="password" className="block text-sm font-medium text-muted-foreground">
+              <Label htmlFor="password" className="block text-sm font-medium text-body">
                 Kata Sandi Baru
               </Label>
               <div className="mt-2 relative">
@@ -80,16 +78,15 @@ export default function ResetPassword() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full transition-shadow focus-visible:ring-ring"
                   placeholder="••••••••"
                   minLength={6}
                 />
               </div>
-              <p className="mt-2 text-xs text-zinc-500">Minimal 6 karakter.</p>
+              <p className="mt-2 text-xs text-muted-soft">Minimal 6 karakter.</p>
             </div>
 
             <div>
-              <Label htmlFor="confirm-password" className="block text-sm font-medium text-muted-foreground">
+              <Label htmlFor="confirm-password" className="block text-sm font-medium text-body">
                 Konfirmasi Kata Sandi
               </Label>
               <div className="mt-2 relative">
@@ -98,7 +95,6 @@ export default function ResetPassword() {
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full transition-shadow focus-visible:ring-ring"
                   placeholder="••••••••"
                   minLength={6}
                 />
@@ -108,7 +104,7 @@ export default function ResetPassword() {
             <div>
               <Button 
                 type="submit" 
-                className="w-full bg-primary hover:bg-primary/90 text-white shadow-md shadow-primary/20"
+                className="w-full"
                 disabled={isLoading}
               >
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

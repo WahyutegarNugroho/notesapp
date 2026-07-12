@@ -42,14 +42,14 @@ export default function Login() {
       
       <form className="space-y-5" onSubmit={handleSubmit}>
         {error && (
-          <div className="flex items-start gap-2 bg-destructive/10 text-destructive p-3 rounded-md text-sm border border-destructive/30 animate-in slide-in-from-top-2 fade-in-0 duration-200">
+          <div className="flex items-start gap-2 bg-semantic-error/10 text-semantic-error p-3 rounded-md text-sm border border-semantic-error/30 animate-in slide-in-from-top-2 fade-in-0 duration-200">
             <OctagonX className="w-4 h-4 mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email-address">Email</Label>
+            <Label htmlFor="email-address" className="text-body">Email</Label>
             <Input
               id="email-address"
               name="email"
@@ -62,7 +62,7 @@ export default function Login() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Kata Sandi</Label>
+            <Label htmlFor="password" className="text-body">Kata Sandi</Label>
             <PasswordInput
               id="password"
               name="password"
@@ -76,15 +76,15 @@ export default function Login() {
         </div>
 
         <div className="pt-2">
-          <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white" disabled={isLoading}>
+          <Button type="submit" className="w-full" disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {isLoading ? 'Memproses...' : 'Masuk'}
           </Button>
         </div>
         
-        <div className="text-center text-sm text-muted-foreground pt-2">
+        <div className="text-center text-sm text-body pt-2">
           Belum punya akun?{' '}
-          <Link href="/register" className="font-semibold text-primary hover:underline">
+          <Link href="/register" className="font-semibold text-ink hover:underline">
             Daftar sekarang
           </Link>
         </div>

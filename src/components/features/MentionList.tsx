@@ -61,7 +61,7 @@ export const MentionList = forwardRef<MentionListRef, MentionListProps>((props, 
 
   if (!props.items.length) {
     return (
-      <div className="bg-background border border-border shadow-xl rounded-lg p-2 text-sm text-zinc-500">
+      <div className="bg-background border border-border shadow-card rounded-md p-2 text-sm text-muted-soft">
         Tidak ada catatan yang cocok
       </div>
     );
@@ -71,11 +71,11 @@ export const MentionList = forwardRef<MentionListRef, MentionListProps>((props, 
     <div className="bg-background border border-border shadow-xl rounded-lg overflow-hidden flex flex-col min-w-[200px] max-h-[300px] overflow-y-auto">
       {props.items.map((item: MentionItem, index: number) => (
         <button
-          className={`text-left px-4 py-2 text-sm transition-colors ${
-            index === selectedIndex
-              ? 'bg-primary/10 text-primary'
-              : 'text-muted-foreground hover:bg-zinc-50 dark:hover:bg-zinc-700/50'
-          }`}
+            className={`text-left px-4 py-2 text-sm transition-colors ${
+              index === selectedIndex
+                ? 'bg-primary/10 text-primary'
+                : 'text-muted-foreground hover:bg-surface-strong'
+            }`}
           key={item.id}
           onClick={() => selectItem(index)}
         >

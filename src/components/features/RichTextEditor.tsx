@@ -40,12 +40,12 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-1 p-2 bg-card border-b border-border rounded-t-md">
+    <div className="flex flex-wrap items-center gap-1 p-2 bg-surface-card border-b border-hairline rounded-t-md">
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleBold().run()}
         disabled={!editor.can().chain().focus().toggleBold().run()}
-        className={`p-2 rounded-md transition-colors ${editor.isActive('bold') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+        className={`p-2 rounded-pill transition-colors ${editor.isActive('bold') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
         title="Tebal (Ctrl+B)"
       >
         <Bold className="w-4 h-4" />
@@ -54,7 +54,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         type="button"
         onClick={() => editor.chain().focus().toggleItalic().run()}
         disabled={!editor.can().chain().focus().toggleItalic().run()}
-        className={`p-2 rounded-md transition-colors ${editor.isActive('italic') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+        className={`p-2 rounded-pill transition-colors ${editor.isActive('italic') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
         title="Miring (Ctrl+I)"
       >
         <Italic className="w-4 h-4" />
@@ -63,16 +63,16 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         type="button"
         onClick={() => editor.chain().focus().toggleStrike().run()}
         disabled={!editor.can().chain().focus().toggleStrike().run()}
-        className={`p-2 rounded-md transition-colors ${editor.isActive('strike') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+        className={`p-2 rounded-pill transition-colors ${editor.isActive('strike') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
         title="Coret (Ctrl+Shift+X)"
       >
         <Strikethrough className="w-4 h-4" />
       </button>
-      <div className="w-px h-6 bg-muted mx-1" />
+      <div className="w-px h-6 bg-hairline mx-1" />
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleBulletList().run()}
-        className={`p-2 rounded-md transition-colors ${editor.isActive('bulletList') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+        className={`p-2 rounded-pill transition-colors ${editor.isActive('bulletList') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
         title="Daftar (Ctrl+Shift+8)"
       >
         <List className="w-4 h-4" />
@@ -80,7 +80,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        className={`p-2 rounded-md transition-colors ${editor.isActive('orderedList') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+        className={`p-2 rounded-pill transition-colors ${editor.isActive('orderedList') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
         title="Daftar Angka (Ctrl+Shift+7)"
       >
         <ListOrdered className="w-4 h-4" />
@@ -88,17 +88,17 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleTaskList().run()}
-        className={`p-2 rounded-md transition-colors ${editor.isActive('taskList') ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+        className={`p-2 rounded-pill transition-colors ${editor.isActive('taskList') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
         title="Tugas"
       >
         <CheckSquare className="w-4 h-4" />
       </button>
-      <div className="w-px h-6 bg-muted mx-1" />
+      <div className="w-px h-6 bg-hairline mx-1" />
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
         disabled={isUploading}
-        className="p-2 rounded-md transition-colors text-muted-foreground hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
+        className="p-2 rounded-pill transition-colors text-body hover:bg-surface-strong disabled:opacity-50 disabled:cursor-not-allowed"
         title="Sisipkan Gambar"
       >
         {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}

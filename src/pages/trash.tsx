@@ -58,43 +58,43 @@ export default function TrashPage() {
 
       <div className="flex flex-col h-full p-4 sm:p-6 lg:p-8">
         <div className="flex items-center gap-3 mb-6">
-          <Trash2 className="w-6 h-6 text-muted-foreground" />
-          <h1 className="text-2xl font-bold">Sampah</h1>
+          <Trash2 className="w-6 h-6 text-muted" />
+          <h1 className="font-heading text-3xl font-light text-ink">Sampah</h1>
         </div>
 
         {isLoading ? (
           <div className="space-y-3">
             {[1,2,3].map(i => (
-              <div key={i} className="flex items-center justify-between p-4 bg-card border border-border rounded-lg animate-pulse">
+              <div key={i} className="flex items-center justify-between p-4 bg-surface-card border border-hairline rounded-xl animate-pulse">
                 <div className="flex-1 space-y-2">
-                  <div className="h-4 bg-muted rounded w-1/3" />
-                  <div className="h-3 bg-muted rounded w-1/4" />
+                  <div className="h-4 bg-surface-strong rounded w-1/3" />
+                  <div className="h-3 bg-surface-strong rounded w-1/4" />
                 </div>
                 <div className="flex gap-2 ml-4">
-                  <div className="h-8 w-20 bg-muted rounded-md" />
-                  <div className="h-8 w-28 bg-muted rounded-md" />
+                  <div className="h-8 w-20 bg-surface-strong rounded-pill" />
+                  <div className="h-8 w-28 bg-surface-strong rounded-pill" />
                 </div>
               </div>
             ))}
           </div>
         ) : !notes || notes.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-60 text-muted-foreground">
-            <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
-              <Trash2 className="w-8 h-8 text-muted-foreground/50" />
+          <div className="flex flex-col items-center justify-center h-60 text-body">
+            <div className="w-16 h-16 rounded-full bg-surface-strong flex items-center justify-center mb-4">
+              <Trash2 className="w-8 h-8 text-muted-soft" />
             </div>
-            <p className="font-medium text-foreground/60">Belum ada catatan yang dihapus</p>
-            <p className="text-sm mt-1">Catatan yang dihapus akan muncul di sini</p>
+            <p className="font-medium text-ink/60">Belum ada catatan yang dihapus</p>
+            <p className="text-sm mt-1 text-body">Catatan yang dihapus akan muncul di sini</p>
           </div>
         ) : (
           <div className="space-y-3">
             {notes.map((note) => (
               <div
                 key={note.id}
-                className="flex items-center justify-between p-4 bg-card border border-border rounded-lg"
+                className="flex items-center justify-between p-4 bg-surface-card border border-hairline rounded-xl"
               >
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-medium truncate">{note.title || 'Tanpa Judul'}</h3>
-                  <p className="text-xs text-muted-foreground mt-1">
+                  <h3 className="font-medium text-ink truncate">{note.title || 'Tanpa Judul'}</h3>
+                  <p className="text-xs text-body mt-1">
                     Dihapus {format(new Date(note.deleted_at), 'd MMM yyyy, HH:mm', { locale: id })}
                   </p>
                 </div>

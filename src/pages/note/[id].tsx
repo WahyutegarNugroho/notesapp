@@ -36,19 +36,19 @@ export default function NoteDetail() {
   if (authLoading || isFetching) {
     return (
       <DashboardLayout>
-        <div className="flex flex-col h-full bg-card p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full space-y-6 animate-pulse">
-          <div className="h-10 bg-muted rounded w-3/4" />
-          <div className="h-4 bg-muted rounded w-1/4" />
+        <div className="flex flex-col h-full p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full space-y-6 animate-pulse">
+          <div className="h-10 bg-surface-strong rounded w-3/4" />
+          <div className="h-4 bg-surface-strong rounded w-1/4" />
           <div className="flex gap-4">
-            <div className="h-8 bg-muted rounded w-32" />
-            <div className="h-8 bg-muted rounded w-32" />
+            <div className="h-8 bg-surface-strong rounded w-32" />
+            <div className="h-8 bg-surface-strong rounded w-32" />
           </div>
           <div className="space-y-3 mt-4">
-            <div className="h-3 bg-muted rounded w-full" />
-            <div className="h-3 bg-muted rounded w-full" />
-            <div className="h-3 bg-muted rounded w-5/6" />
-            <div className="h-3 bg-muted rounded w-4/5" />
-            <div className="h-3 bg-muted rounded w-3/4" />
+            <div className="h-3 bg-surface-strong rounded w-full" />
+            <div className="h-3 bg-surface-strong rounded w-full" />
+            <div className="h-3 bg-surface-strong rounded w-5/6" />
+            <div className="h-3 bg-surface-strong rounded w-4/5" />
+            <div className="h-3 bg-surface-strong rounded w-3/4" />
           </div>
         </div>
       </DashboardLayout>
@@ -234,10 +234,10 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
         <title>{title || 'Catatan Baru'} - NotesApp</title>
       </Head>
 
-      <div className="flex flex-col h-full bg-card">
-        <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-border px-4 py-3 sm:px-6">
+      <div className="flex flex-col h-full bg-canvas">
+        <header className="sticky top-0 z-10 bg-canvas/80 backdrop-blur-md border-b border-hairline px-4 py-3 sm:px-6">
           <div className="flex items-center justify-between">
-            <Button variant="ghost" size="sm" onClick={() => router.push('/dashboard')} className="text-muted-foreground">
+            <Button variant="ghost" size="sm" onClick={() => router.push('/dashboard')} className="text-body">
               <ArrowLeft className="w-4 h-4 mr-2" /> Kembali
             </Button>
 
@@ -286,7 +286,6 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
               <Button
                 size="sm"
                 variant={isPublic ? "default" : "outline"}
-                className={isPublic ? "bg-primary hover:bg-primary/90 text-primary-foreground" : ""}
                 onClick={togglePublicStatus}
               >
                 {isPublic ? <Globe className="w-4 h-4 mr-2" /> : <Lock className="w-4 h-4 mr-2" />}
@@ -296,7 +295,6 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
                 size="sm"
                 onClick={saveNote}
                 disabled={isSaving}
-                className="bg-primary hover:bg-primary/90 text-white"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
                 <span className="hidden sm:inline">{isSaving ? 'Menyimpan...' : 'Simpan'}</span>
@@ -305,7 +303,6 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
                 size="sm"
                 variant="destructive"
                 onClick={() => setIsDeleteConfirmOpen(true)}
-                className="bg-red-600 hover:bg-red-700 text-white"
               >
                 <Trash2 className="w-4 h-4 mr-2" />
                 <span className="hidden sm:inline">Hapus</span>
@@ -314,21 +311,21 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
           </div>
 
           {isPublic && (
-            <div className="mt-3 p-2 bg-primary/5 dark:bg-primary/10 border border-primary/20 dark:border-primary/30 rounded-md flex items-center justify-between text-sm">
-              <span className="text-primary dark:text-primary">Catatan ini dapat diakses oleh publik.</span>
+            <div className="mt-3 p-3 bg-surface-strong border border-hairline rounded-md flex items-center justify-between text-sm">
+              <span className="text-ink">Catatan ini dapat diakses oleh publik.</span>
               <div className="flex items-center gap-2">
                 <a
                   href={`/p/${publicSlug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary dark:text-primary hover:underline font-medium"
+                  className="text-ink hover:underline font-medium"
                 >
                   Lihat Halaman
                 </a>
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="h-7 text-primary dark:text-primary hover:bg-primary/10 dark:hover:bg-primary/20"
+                  className="h-7 text-ink hover:bg-surface-strong"
                   onClick={() => {
                     navigator.clipboard.writeText(`${window.location.origin}/p/${publicSlug}`);
                     toast.success('Tautan disalin ke clipboard');
@@ -349,19 +346,19 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Judul Catatan..."
-                className="w-full text-3xl sm:text-4xl font-bold bg-transparent border-none outline-none text-foreground placeholder-zinc-300 dark:placeholder-zinc-700"
+                className="w-full font-heading text-4xl sm:text-5xl font-light bg-transparent border-none outline-none text-ink placeholder-muted-soft"
               />
             </div>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground -mt-3 mb-2">
-              <span className={`inline-block w-1.5 h-1.5 rounded-full ${isSaving ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`} />
+            <div className="flex items-center gap-2 text-xs text-muted-soft -mt-3 mb-2">
+              <span className={`inline-block w-1.5 h-1.5 rounded-full ${isSaving ? 'bg-muted animate-pulse' : 'bg-semantic-success'}`} />
               {isSaving ? 'Menyimpan...' : 'Tersimpan'}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm mb-6 pb-6 border-b border-border">
-              <div className="flex items-center gap-2 bg-background border border-border rounded-md px-3 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ring">
-                <Folder className="w-4 h-4 text-muted-foreground" />
+            <div className="flex flex-wrap items-center gap-4 text-sm mb-6 pb-6 border-b border-hairline">
+              <div className="flex items-center gap-2 bg-surface-card border border-hairline-strong rounded-md px-3 py-1.5 focus-within:ring-2 focus-within:ring-ink">
+                <Folder className="w-4 h-4 text-muted-soft" />
                 <select
-                  className="bg-transparent border-none outline-none text-muted-foreground cursor-pointer text-sm w-32"
+                  className="bg-transparent border-none outline-none text-body cursor-pointer text-sm w-32"
                   value={folderId || ''}
                   onChange={(e) => setFolderId(e.target.value || null)}
                 >
@@ -372,8 +369,8 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
                 </select>
               </div>
 
-              <div className="flex items-center gap-2 bg-background border border-border rounded-md px-3 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ring z-20 relative">
-                <Bell className={`w-4 h-4 ${reminderAt ? 'text-primary' : 'text-muted-foreground'}`} />
+              <div className="flex items-center gap-2 bg-surface-card border border-hairline-strong rounded-md px-3 py-1.5 focus-within:ring-2 focus-within:ring-ink z-20 relative">
+                <Bell className={`w-4 h-4 ${reminderAt ? 'text-ink' : 'text-muted-soft'}`} />
                 <DatePicker
                   selected={reminderAt}
                   onChange={(date: Date | null) => setReminderAt(date)}
@@ -383,7 +380,7 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
                   timeCaption="Waktu"
                   dateFormat="d MMM yyyy, HH:mm"
                   placeholderText="Set pengingat..."
-                  className="bg-transparent border-none outline-none text-muted-foreground cursor-pointer text-sm w-40"
+                  className="bg-transparent border-none outline-none text-body cursor-pointer text-sm w-40"
                   isClearable
                 />
               </div>
@@ -392,7 +389,7 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
             {/* Attachments Section */}
             {attachments.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-sm font-semibold text-muted-foreground flex items-center gap-2">
+                <h3 className="text-sm font-semibold text-muted flex items-center gap-2">
                   <Paperclip className="w-4 h-4" /> Lampiran ({attachments.length})
                 </h3>
                 <div className="flex flex-wrap gap-3">
@@ -405,23 +402,23 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
                             alt="Lampiran"
                             width={96}
                             height={96}
-                            className="w-24 h-24 object-cover rounded-lg border border-border"
+                            className="w-24 h-24 object-cover rounded-xl border border-hairline"
                             unoptimized
                           />
                           <button
                             onClick={() => handleRemoveAttachment(att.id)}
-                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="absolute -top-2 -right-2 bg-semantic-error text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
                           >
                             <X className="w-3 h-3" />
                           </button>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-2 bg-muted px-3 py-2 rounded-lg text-sm">
+                        <div className="flex items-center gap-2 bg-surface-strong px-3 py-2 rounded-lg text-sm">
                           <ImageIcon className="w-4 h-4" />
-                          <span className="text-muted-foreground">Video</span>
+                          <span className="text-body">Video</span>
                           <button
                             onClick={() => handleRemoveAttachment(att.id)}
-                            className="text-red-500 hover:text-red-600 ml-1"
+                            className="text-semantic-error hover:text-semantic-error/80 ml-1"
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -457,7 +454,7 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
               />
             </div>
 
-            <div className="tiptap-content bg-background p-1 rounded-lg">
+            <div className="tiptap-content bg-surface-card p-1 rounded-xl border border-hairline">
               <RichTextEditor
                 content={content}
                 onChange={setContent}
