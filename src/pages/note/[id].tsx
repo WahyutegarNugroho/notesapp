@@ -352,6 +352,20 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
             <div className="flex items-center gap-2 text-xs text-body -mt-3 mb-2">
               <span className={`inline-block w-1.5 h-1.5 rounded-full ${isSaving ? 'bg-muted animate-pulse' : 'bg-semantic-success'}`} />
               {isSaving ? 'Menyimpan...' : 'Tersimpan'}
+              {note?.updated_at && (
+                <>
+                  <span className="text-muted-soft">&bull;</span>
+                  <span>
+                    Terakhir diubah: {new Intl.DateTimeFormat('id-ID', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit'
+                    }).format(new Date(note.updated_at))}
+                  </span>
+                </>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm mb-6 pb-6 border-b border-hairline">
