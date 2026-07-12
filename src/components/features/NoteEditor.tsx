@@ -182,7 +182,7 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
           <Button type="button" variant="outline" onClick={onCancel} disabled={isSaving || isUploading} className="w-full sm:w-auto">
             Batal
           </Button>
-          <Button type="submit" disabled={!title.trim() || isUploading || isSaving} className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white">
+          <Button type="submit" disabled={!title.trim() || isUploading || isSaving} className="w-full sm:w-auto">
             {(isSaving || isUploading) ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
             {(isSaving || isUploading) ? 'Memproses...' : 'Simpan Catatan'}
           </Button>

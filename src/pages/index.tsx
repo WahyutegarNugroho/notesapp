@@ -37,7 +37,7 @@ export default function Welcome() {
               Masuk
             </Link>
             <Link href="/register">
-              <Button className="bg-primary hover:bg-primary-active text-on-primary px-6">
+              <Button className="px-6">
                 Mulai Gratis
               </Button>
             </Link>
@@ -65,7 +65,7 @@ export default function Welcome() {
 
         <div className="flex flex-col sm:flex-row items-center gap-4">
           <Link href="/register">
-            <Button size="lg" className="h-12 px-8 text-base bg-primary hover:bg-primary-active text-on-primary shadow-elevated">
+            <Button size="lg" className="h-12 px-8 text-base shadow-elevated">
               Coba Sekarang Gratis <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </Link>
