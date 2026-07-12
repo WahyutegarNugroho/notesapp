@@ -6,16 +6,16 @@ interface ThemePaletteContextType {
 }
 
 const ThemePaletteContext = createContext<ThemePaletteContextType>({
-  palette: 'default',
+  palette: '',
   setPalette: () => {},
 });
 
 export const ThemePaletteProvider = ({ children }: { children: React.ReactNode }) => {
   const [palette, setPaletteState] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme-palette') || 'default';
+      return localStorage.getItem('theme-palette') || '';
     }
-    return 'default';
+    return '';
   });
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -24,17 +24,25 @@ export const ThemePaletteProvider = ({ children }: { children: React.ReactNode }
   );
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', palette);
+    if (palette && palette !== 'default') {
+      document.documentElement.setAttribute('data-theme', palette);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
   }, [palette]);
 
   const setPalette = (newPalette: string) => {
     setPaletteState(newPalette);
     localStorage.setItem('theme-palette', newPalette);
-    document.documentElement.setAttribute('data-theme', newPalette);
+    if (newPalette && newPalette !== 'default') {
+      document.documentElement.setAttribute('data-theme', newPalette);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
   };
 
   return (
-    <ThemePaletteContext.Provider value={{ palette: mounted ? palette : 'default', setPalette }}>
+    <ThemePaletteContext.Provider value={{ palette: mounted ? palette : '', setPalette }}>
       {children}
     </ThemePaletteContext.Provider>
   );

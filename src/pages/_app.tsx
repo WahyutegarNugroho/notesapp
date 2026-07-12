@@ -1,26 +1,42 @@
 import type { AppProps } from 'next/app';
+import { Inter, EB_Garamond } from 'next/font/google';
 import { AuthProvider } from '../contexts/AuthContext';
 import { ThemeProvider } from 'next-themes';
 import { ThemePaletteProvider } from '../contexts/ThemePaletteContext';
 import { Toaster } from '../components/ui/sonner';
 import '../styles/globals.css';
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  weight: ['300', '400', '500', '600', '700'],
+});
+
+const ebGaramond = EB_Garamond({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  weight: ['400', '500', '600', '700', '800'],
+  style: ['normal', 'italic'],
+});
+
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <ThemeProvider 
-      attribute="class" 
-      defaultTheme="system" 
-      enableSystem
-      themes={['light', 'dark']}
-    >
-      <ThemePaletteProvider>
-        <AuthProvider>
-          <div className="animate-in fade-in-0 duration-300">
-            <Component {...pageProps} />
-          </div>
-          <Toaster position="top-right" richColors />
-        </AuthProvider>
-      </ThemePaletteProvider>
-    </ThemeProvider>
+    <div className={`${inter.variable} ${ebGaramond.variable}`}>
+      <ThemeProvider 
+        attribute="class" 
+        defaultTheme="system" 
+        enableSystem
+        themes={['light', 'dark']}
+      >
+        <ThemePaletteProvider>
+          <AuthProvider>
+            <div className="animate-in fade-in-0 duration-300">
+              <Component {...pageProps} />
+            </div>
+            <Toaster position="top-right" richColors />
+          </AuthProvider>
+        </ThemePaletteProvider>
+      </ThemeProvider>
+    </div>
   );
 }

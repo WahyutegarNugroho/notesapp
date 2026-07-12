@@ -5,6 +5,7 @@ import { DashboardLayout } from '../layouts/DashboardLayout';
 import { useNotes } from '../hooks/useNotes';
 import { useDebounce } from '../hooks/useDebounce';
 import { NoteCard } from '../components/features/NoteCard';
+import { AnimateOnView } from '../components/features/AnimateOnView';
 import { NoteEditor } from '../components/features/NoteEditor';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
 import { Button } from '../components/ui/button';
@@ -125,13 +126,13 @@ export default function Dashboard() {
           ) : (
             <div className="flex-1 overflow-y-auto custom-scrollbar pr-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 auto-rows-max">
-                {filteredNotes.map((note, index) => (
-                  <div key={note.id} className="animate-card-enter" style={{ animationDelay: `${index * 0.05}s` }}>
+                {filteredNotes.map((note) => (
+                  <AnimateOnView key={note.id}>
                     <NoteCard 
                       note={note} 
                       onClick={() => router.push(`/note/${note.id}`)} 
                     />
-                  </div>
+                  </AnimateOnView>
                 ))}
               </div>
               

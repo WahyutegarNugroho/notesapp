@@ -62,12 +62,14 @@ export default function SettingsPage() {
           <div className="p-6">
             <h2 className="text-lg font-semibold text-foreground mb-4">Tema Warna</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {mounted && THEMES.map((t) => (
+              {mounted && THEMES.map((t) => {
+                const isActive = palette === t.id || (!palette && t.id === 'default');
+                return (
                 <button
                   key={t.id}
                   onClick={() => setPalette(t.id)}
                   className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all hover:scale-[1.02] active:scale-[0.98] ${
-                    palette === t.id 
+                    isActive
                       ? 'border-primary bg-primary/10' 
                       : 'border-border hover:border-primary/50 dark:hover:border-primary/50'
                   }`}
@@ -77,15 +79,16 @@ export default function SettingsPage() {
                       className="w-6 h-6 rounded-full border border-hairline-strong shadow-inner" 
                       style={{ backgroundColor: t.color }}
                     />
-                    <span className={`font-medium ${palette === t.id ? 'text-primary' : 'text-muted-foreground'}`}>
+                    <span className={`font-medium ${isActive ? 'text-primary' : 'text-muted-foreground'}`}>
                       {t.name}
                     </span>
                   </div>
-                  {palette === t.id && (
+                  {isActive && (
                     <CheckCircle2 className="w-5 h-5 text-primary" />
                   )}
                 </button>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
