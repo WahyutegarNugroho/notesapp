@@ -160,10 +160,10 @@ body {
   --surface-strong: #292524;
   --surface-dark: #0c0a09;
   --surface-dark-elevated: #1c1917;
-  --primary: #292524;
-  --primary-active: #0c0a09;
+  --primary: #f5f5f5;
+  --primary-active: #e7e5e4;
   --ink: #f5f5f5;
-  --on-primary: #ffffff;
+  --on-primary: #0c0a09;
   --on-dark: #ffffff;
   --on-dark-soft: #a8a29e;
   --body: #a8a29e;
