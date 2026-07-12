@@ -349,7 +349,7 @@ function NoteEditorContent({ note, folders, updateNote, deleteNote: deleteNoteAp
                 className="w-full font-heading text-4xl sm:text-5xl font-light bg-transparent border-none outline-none text-ink placeholder-muted-soft"
               />
             </div>
-            <div className="flex items-center gap-2 text-xs text-muted-soft -mt-3 mb-2">
+            <div className="flex items-center gap-2 text-xs text-body -mt-3 mb-2">
               <span className={`inline-block w-1.5 h-1.5 rounded-full ${isSaving ? 'bg-muted animate-pulse' : 'bg-semantic-success'}`} />
               {isSaving ? 'Menyimpan...' : 'Tersimpan'}
             </div>

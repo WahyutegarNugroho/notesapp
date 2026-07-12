@@ -55,7 +55,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({ note, onClick }) => {
         )}
       </CardContent>
 
-      <CardFooter className="pt-0 pb-4 text-xs text-muted-soft">
+      <CardFooter className="pt-0 pb-4 text-xs text-body">
         {format(new Date(note.created_at), 'd MMM yyyy, HH:mm', { locale: id })}
       </CardFooter>
     </Card>
