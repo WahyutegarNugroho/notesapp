@@ -8,10 +8,10 @@ import { useThemePalette } from '../contexts/ThemePaletteContext';
 
 const THEMES = [
   { id: 'default', name: 'ElevenLabs', color: '#292524' },
-  { id: 'dracula', name: 'Dracula', color: '#bd93f9' },
-  { id: 'nord', name: 'Nord', color: '#88c0d0' },
-  { id: 'sepia', name: 'Sepia', color: '#d4a373' },
-  { id: 'ocean', name: 'Ocean', color: '#38bdf8' },
+  { id: 'dracula', name: 'Dracula', color: '#2d2d3a' },
+  { id: 'nord', name: 'Nord', color: '#4c5a6a' },
+  { id: 'sepia', name: 'Sepia', color: '#6b5a48' },
+  { id: 'ocean', name: 'Ocean', color: '#2a4058' },
 ];
 
 export default function SettingsPage() {
