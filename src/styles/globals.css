@@ -491,6 +491,7 @@ ul[data-type="taskList"] li > div, .tiptap-content ul[data-type="taskList"] li >
   --surface-dark: #1a1f2e;
   --surface-dark-elevated: #242a3e;
   --primary: #7a9aba;
+  --primary-foreground: #ffffff;
   --primary-active: #6a8aaa;
   --ink: #e5e9f0;
   --body: #9aa8b8;
@@ -672,6 +673,7 @@ ul[data-type="taskList"] li > div, .tiptap-content ul[data-type="taskList"] li >
   --surface-dark: #0a121e;
   --surface-dark-elevated: #121c2e;
   --primary: #5a80a8;
+  --primary-foreground: #ffffff;
   --primary-active: #4a7098;
   --ink: #e0e8f0;
   --body: #8aa0b8;
