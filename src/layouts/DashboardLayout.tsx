@@ -137,7 +137,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <Link href="/dashboard">
             <span className={`flex items-center gap-3 px-3 py-2.5 rounded-pill text-sm font-medium transition-colors ${
               router.pathname === '/dashboard' 
-                ? 'bg-ink text-on-primary' 
+                ? 'bg-surface-strong text-ink' 
                 : 'text-body hover:bg-surface-strong hover:text-ink'
             }`}>
               <BookText className="w-4 h-4" />
@@ -147,7 +147,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <Link href="/settings">
             <span className={`flex items-center gap-3 px-3 py-2.5 rounded-pill text-sm font-medium transition-colors ${
               router.pathname === '/settings' 
-                ? 'bg-ink text-on-primary' 
+                ? 'bg-surface-strong text-ink' 
                 : 'text-body hover:bg-surface-strong hover:text-ink'
             }`}>
               <Settings className="w-4 h-4" />
@@ -157,7 +157,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <Link href="/trash">
             <span className={`flex items-center gap-3 px-3 py-2.5 rounded-pill text-sm font-medium transition-colors ${
               router.pathname === '/trash' 
-                ? 'bg-ink text-on-primary' 
+                ? 'bg-surface-strong text-ink' 
                 : 'text-body hover:bg-surface-strong hover:text-ink'
             }`}>
               <Trash2 className="w-4 h-4" />
