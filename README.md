@@ -38,7 +38,7 @@ MyNotes adalah aplikasi catatan online full-stack yang memungkinkan pengguna mem
 
 **Kekurangan:**  
 - ❌ Belum ada mode offline / PWA
-- ❌ Belum ada kolaborasi real-time (multi-user edit)
+- ❌ Kolaborasi real-time (multi-user edit) — scaffolding Yjs/Tiptap sudah ada, belum terintegrasi
 - ❌ Belum ada dukungan mobile app native
 - ❌ Masih menggunakan Pages Router (belum migrasi ke App Router)
 
@@ -56,6 +56,10 @@ MyNotes adalah aplikasi catatan online full-stack yang memungkinkan pengguna mem
 | **SWR v2** | Data fetching / caching | Revalidasi otomatis, caching, infinite scroll |
 | **Zod v4** | Validasi data | Type-safe, skema validasi runtime |
 | **date-fns v4** | Manipulasi tanggal | Tree-shakeable, dukungan locale Indonesia |
+| **next-themes** | Dark mode / tema | Manajemen tema light/dark yang seamless |
+| **browser-image-compression** | Kompresi gambar | Kompresi sisi klien sebelum upload |
+| **nanoid** | ID generator | ID unik untuk slug, key, dll |
+| **Effect** | TypeScript efek/error handling | Functional error management, pipe, schema |
 | **Vitest** | Unit testing | Cepat, kompatibel dengan Vite/Next.js |
 
 **Cara Install / Run:**
@@ -68,7 +72,7 @@ MyNotes adalah aplikasi catatan online full-stack yang memungkinkan pengguna mem
 
 2. **Install dependencies**
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. **Buat project Supabase**  
@@ -88,18 +92,18 @@ MyNotes adalah aplikasi catatan online full-stack yang memungkinkan pengguna mem
 
 6. **Jalankan development server**
    ```bash
-   npm run dev
+   pnpm dev
    ```
    Buka [http://localhost:3000](http://localhost:3000)
 
 7. **Build untuk production**
    ```bash
-   npm run build
-   npm start
+   pnpm build
+   pnpm start
    ```
 
 **Testing:**
 ```bash
-npm test          # Jalankan unit tests
-npm run lint      # Cek kode dengan ESLint
+pnpm test          # Jalankan unit tests
+pnpm lint          # Cek kode dengan ESLint
 ```
