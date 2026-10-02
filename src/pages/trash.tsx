@@ -17,7 +17,8 @@ interface TrashNote {
 }
 
 export default function TrashPage() {
-  const { data: notes, isLoading, mutate } = useSWR<TrashNote[]>('/api/notes?trashed=true', apiFetch);
+  const { data, isLoading, mutate } = useSWR<{notes: TrashNote[]}>('/api/notes?trashed=true', apiFetch);
+  const notes = data?.notes;
   const [restoringId, setRestoringId] = useState<string | null>(null);
   const [permanentDeleteId, setPermanentDeleteId] = useState<string | null>(null);
   const [isPermanentDeleting, setIsPermanentDeleting] = useState(false);
