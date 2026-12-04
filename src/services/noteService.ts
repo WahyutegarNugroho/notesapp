@@ -1,8 +1,10 @@
 import { prisma } from '../lib/prisma';
 import { supabase } from './supabase';
+import { createServerSupabaseClient } from '../lib/supabaseServer';
 import { NoteWithRelations } from '../types/frontend';
 import type { Prisma } from '../generated/client';
 import { extractStoragePathFromUrl, extractStoragePathsFromContent } from '../utils/extractUrls';
+import { sanitizeNoteHtml } from '../lib/sanitizeHtml';
 
 export async function getNoteById(id: string, userId: string): Promise<NoteWithRelations | null> {
   const note = await prisma.note.findUnique({
@@ -52,7 +54,7 @@ export async function createNote(userId: string, data: { title: string; content?
   const newNote = await prisma.note.create({
     data: {
       title: data.title,
-      content: data.content || null,
+      content: data.content ? sanitizeNoteHtml(data.content) : null,
       user_id: userId,
       note_tags: noteTagsData
     },
@@ -79,9 +81,14 @@ export async function updateNote(
   const note = await prisma.note.findUnique({ where: { id } });
   if (!note || note.user_id !== userId) throw new Error('Note not found or forbidden');
 
+  const safeData =
+    data.content !== undefined
+      ? { ...data, content: sanitizeNoteHtml(data.content) }
+      : data;
+
   return await prisma.note.update({
     where: { id },
-    data,
+    data: safeData,
     include: {
       attachments: true,
       note_tags: { include: { tag: true } }
@@ -124,7 +131,7 @@ export async function getTrashedNotes(userId: string) {
   });
 }
 
-export async function permanentDeleteNote(id: string, userId: string): Promise<void> {
+export async function permanentDeleteNote(id: string, userId: string, accessToken?: string): Promise<void> {
   const note = await prisma.note.findUnique({
     where: { id },
     include: { attachments: true }
@@ -147,7 +154,8 @@ export async function permanentDeleteNote(id: string, userId: string): Promise<v
 
     const allPaths = Array.from(new Set([...dbPaths, ...inlinePaths]));
     if (allPaths.length > 0) {
-      const { error: storageError } = await supabase.storage.from('attachments').remove(allPaths);
+      const storageClient = accessToken ? createServerSupabaseClient(accessToken) : supabase;
+      const { error: storageError } = await storageClient.storage.from('attachments').remove(allPaths);
       if (storageError) {
         console.error("Gagal menghapus file dari Storage:", storageError);
       }

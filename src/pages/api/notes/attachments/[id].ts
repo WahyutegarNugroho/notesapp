@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { prisma } from '../../../../lib/prisma';
-import { supabase } from '../../../../services/supabase';
-import { requireAuth } from '../../../../lib/apiAuth';
+import { createServerSupabaseClient } from '../../../../lib/supabaseServer';
+import { requireAuthWithToken } from '../../../../lib/apiAuth';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -13,8 +13,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ error: 'Invalid ID format' });
   }
 
-  const user = await requireAuth(req, res);
-  if (!user) return;
+  const auth = await requireAuthWithToken(req, res);
+  if (!auth) return;
+  const { user, accessToken } = auth;
 
   try {
     const attachment = await prisma.attachment.findUnique({
@@ -38,7 +39,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (filePath.includes('..')) {
         return res.status(400).json({ error: 'Invalid file path' });
       }
-      const { error: storageError } = await supabase.storage.from('attachments').remove([filePath]);
+      const storageClient = createServerSupabaseClient(accessToken);
+      const { error: storageError } = await storageClient.storage.from('attachments').remove([filePath]);
       if (storageError) {
         console.error('Storage deletion error:', storageError);
       }

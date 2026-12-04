@@ -13,4 +13,4 @@ jobs:
         run: |
           curl --fail --retry 5 --retry-delay 15 --retry-connrefused \
             -s -o /dev/null -w "HTTP %{http_code}\n" \
-            "${{ vars.VERCEL_URL }}/api/heartbeat"
+            "${{ vars.VERCEL_URL }}/api/keep-alive"

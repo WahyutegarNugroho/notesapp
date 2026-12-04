@@ -4,6 +4,7 @@ import { AuthProvider } from '../contexts/AuthContext';
 import { ThemeProvider } from 'next-themes';
 import { ThemePaletteProvider } from '../contexts/ThemePaletteContext';
 import { Toaster } from '../components/ui/sonner';
+import { AppErrorBoundary } from '../components/features/AppErrorBoundary';
 import '../styles/globals.css';
 
 const inter = Inter({
@@ -30,9 +31,11 @@ export default function App({ Component, pageProps }: AppProps) {
       >
         <ThemePaletteProvider>
           <AuthProvider>
-            <div className="animate-in fade-in-0 duration-300">
-              <Component {...pageProps} />
-            </div>
+            <AppErrorBoundary>
+              <div className="animate-in fade-in-0 duration-300">
+                <Component {...pageProps} />
+              </div>
+            </AppErrorBoundary>
             <Toaster position="top-right" richColors />
           </AuthProvider>
         </ThemePaletteProvider>

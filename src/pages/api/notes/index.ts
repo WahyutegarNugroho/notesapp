@@ -4,6 +4,9 @@ import { NoteCreateSchema } from '../../../lib/validations';
 import { z } from 'zod';
 import type { Prisma } from '../../../generated/client';
 import { requireAuth } from '../../../lib/apiAuth';
+import { sanitizeNoteHtml } from '../../../lib/sanitizeHtml';
+
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const user = await requireAuth(req, res);
@@ -13,12 +16,25 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     try {
       const search = req.query.search as string | undefined;
       const tag = req.query.tag as string | undefined;
+      const folderId = req.query.folder_id as string | undefined;
+      const reminderOnly = req.query.reminder === 'true';
 
       const trashed = req.query.trashed === 'true';
       const whereClause: Prisma.NoteWhereInput = {
         user_id: user.id,
         deleted_at: trashed ? { not: null } : null,
       };
+
+      if (folderId) {
+        if (!UUID_REGEX.test(folderId)) {
+          return res.status(400).json({ error: 'Invalid folder_id format' });
+        }
+        whereClause.folder_id = folderId;
+      }
+
+      if (reminderOnly) {
+        whereClause.reminder_at = { not: null };
+      }
 
       if (search) {
         whereClause.OR = [
@@ -46,10 +62,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             include: { tag: true },
           },
         },
-        orderBy: [
-          { created_at: 'desc' },
-          { id: 'desc' }
-        ],
+        orderBy: reminderOnly
+          ? [
+              { reminder_at: 'asc' },
+              { created_at: 'desc' },
+              { id: 'desc' }
+            ]
+          : [
+              { created_at: 'desc' },
+              { id: 'desc' }
+            ],
       };
 
       if (cursor) {
@@ -75,9 +97,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     try {
       const parsedBody = NoteCreateSchema.parse(req.body);
       
+      if (parsedBody.folder_id) {
+        const ownedFolder = await prisma.folder.findFirst({
+          where: { id: parsedBody.folder_id, user_id: user.id },
+          select: { id: true },
+        });
+        if (!ownedFolder) {
+          return res.status(403).json({ error: 'Forbidden' });
+        }
+      }
+
       const createData: Prisma.NoteUncheckedCreateInput = {
         title: parsedBody.title,
-        content: parsedBody.content,
+        content: parsedBody.content !== undefined ? sanitizeNoteHtml(parsedBody.content) : undefined,
+        folder_id: parsedBody.folder_id ?? null,
         user_id: user.id,
       };
 

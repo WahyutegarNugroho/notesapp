@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { FolderCreateSchema } from '../../../lib/validations';
 import { z } from 'zod';
 import { requireAuth } from '../../../lib/apiAuth';
+import { prisma } from '../../../lib/prisma';
 import { getFolders, createFolder } from '../../../services/folderService';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -21,6 +22,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method === 'POST') {
     try {
       const parsed = FolderCreateSchema.parse(req.body);
+      if (parsed.parent_id) {
+        const parentFolder = await prisma.folder.findFirst({
+          where: { id: parsed.parent_id, user_id: user.id },
+          select: { id: true },
+        });
+        if (!parentFolder) {
+          return res.status(403).json({ error: 'Forbidden' });
+        }
+      }
       const folder = await createFolder(user.id, parsed);
       return res.status(201).json(folder);
     } catch (error: unknown) {

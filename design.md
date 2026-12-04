@@ -1,227 +1,90 @@
-# Folio Design System
+# MyNotes Design System (Paper & Sticky-Note Editorial)
 
-> A voice-AI brand whose marketing surfaces read like a quietly editorial print magazine.
-
-## Colors
-
-### Brand & Accent
-| Token | Value | Usage |
-|---|---|---|
-| `primary` | `#292524` | Primary action — warm near-black pill |
-| `primary-active` | `#0c0a09` | Press state |
-| `ink` | `#0c0a09` | Display, primary text |
-
-### Surface
-| Token | Value | Usage |
-|---|---|---|
-| `canvas` | `#f5f5f5` | Page floor |
-| `canvas-soft` | `#fafafa` | Subtle alternating bands |
-| `canvas-deep` | `#0c0a09` | Dark-mode hero |
-| `surface-card` | `#ffffff` | Pure white cards |
-| `surface-strong` | `#f0efed` | Badges, voice-icon plates |
-| `surface-dark` | `#0c0a09` | Dark hero/CTA band |
-| `surface-dark-elevated` | `#1c1917` | Cards on dark canvas |
-
-### Hairlines
-| Token | Value | Usage |
-|---|---|---|
-| `hairline` | `#e7e5e4` | Default 1px divider |
-| `hairline-soft` | `#f0efed` | Lighter divider |
-| `hairline-strong` | `#d6d3d1` | Stronger panel outline |
-
-### Text
-| Token | Value | Usage |
-|---|---|---|
-| `body` | `#4e4e4e` | Default running text |
-| `body-strong` | `#292524` | Emphasis |
-| `muted` | `#777169` | Sub-titles |
-| `muted-soft` | `#a8a29e` | Disabled text |
-| `on-primary` | `#ffffff` | White text on ink pill |
-| `on-dark` | `#ffffff` | White text on dark hero |
-| `on-dark-soft` | `#a8a29e` | Muted on dark |
-
-### Atmospheric Gradient Stops (signature)
-| Token | Value | Hue |
-|---|---|---|
-| `gradient-mint` | `#a7e5d3` | Mint green |
-| `gradient-peach` | `#f4c5a8` | Peach |
-| `gradient-lavender` | `#c8b8e0` | Lavender |
-| `gradient-sky` | `#a8c8e8` | Sky-blue |
-| `gradient-rose` | `#e8b8c4` | Rose |
-
-> Appear ONLY as soft radial-gradient atmospheric orbs. Never as button fills or text colors.
-
-### Semantic
-| Token | Value |
-|---|---|
-| `semantic-success` | `#16a34a` |
-| `semantic-error` | `#dc2626` |
+> Sistem desain editorial taktil untuk **MyNotes**: menggabungkan kehangatan kertas ivory, kartu catatan pastel (*sticky notes*) dengan aksen selotip transparan dan border tinta tegas, serta tata letak asimetris yang terstruktur.
+>
+> **Design Read & Dials:** `ENERGY 2 / RHYTHM 3 / MOTION 1` (ramah, ekspresif namun tetap bersih, variasi komposisi antar seksi, dan transisi hover yang halus dengan dukungan `prefers-reduced-motion`).
 
 ---
 
-## Typography
+## 1. Palet Warna (Core + Neutrals)
 
-| Token | Size | Weight | Line Height | Letter Spacing | Font Family | Use |
-|---|---|---|---|---|---|---|
-| `display-mega` | 64px | 300 | 1.05 | -1.92px | Waldenburg, 'Times New Roman', serif | Homepage hero h1 |
-| `display-xl` | 48px | 300 | 1.08 | -0.96px | Waldenburg, serif | Subsidiary heroes |
-| `display-lg` | 36px | 300 | 1.17 | -0.36px | Waldenburg, serif | Section heads |
-| `display-md` | 32px | 300 | 1.13 | -0.32px | Waldenburg, serif | Sub-section heads |
-| `display-sm` | 24px | 300 | 1.2 | 0 | Waldenburg, serif | Card group titles |
-| `title-md` | 20px | 500 | 1.35 | 0 | Inter, sans-serif | Component titles |
-| `title-sm` | 18px | 500 | 1.44 | 0.18px | Inter, sans-serif | List labels |
-| `body-md` | 16px | 400 | 1.5 | 0.16px | Inter, sans-serif | Default body |
-| `body-strong` | 16px | 500 | 1.5 | 0.16px | Inter, sans-serif | Emphasized body |
-| `body-sm` | 15px | 400 | 1.47 | 0.15px | Inter, sans-serif | Footer body |
-| `caption` | 14px | 400 | 1.5 | 0 | Inter, sans-serif | Photo captions |
-| `caption-uppercase` | 12px | 600 | 1.4 | 0.96px | Inter, sans-serif | Section labels, badges |
-| `button` | 15px | 500 | 1.0 | 0 | Inter, sans-serif | CTA pill |
-| `nav-link` | 15px | 500 | 1.4 | 0 | Inter, sans-serif | Top-nav menu |
+Palet dibatasi pada **1 aksen utama (Periwinkle)** + **3 warna kertas sticky note (Butter Yellow, Sky Blue, Mint)** di atas permukaan netral kertas hangat dan tinta gelap ber-kontras tinggi (seluruh pasangan teks memenuhi WCAG 2.1 AA >= 4.5:1 dan batas komponen >= 3.0:1).
 
-### Principles
-- Display weight **stays at 300** (Waldenburg Light — editorial signature)
-- Body Inter at +0.15–0.18px tracking (editorial feel)
-- Negative letter-spacing on display (-0.32px to -1.92px)
-- Never bold display copy
-
-### Font Substitutes
-- Waldenburg → EB Garamond (300) or GT Sectra
-- Inter → direct (no substitute needed)
-
----
-
-## Spacing
-
-| Token | Value |
-|---|---|
-| `xxs` | 4px |
-| `xs` | 8px |
-| `sm` | 12px |
-| `base` | 16px |
-| `md` | 20px |
-| `lg` | 24px |
-| `xl` | 32px |
-| `xxl` | 48px |
-| `section` | 96px |
-
----
-
-## Rounded Corners
-
-| Token | Value | Use |
-|---|---|---|
-| `none` | 0px | Reserved |
-| `xs` | 4px | Inline tags |
-| `sm` | 6px | Compact rows |
-| `md` | 8px | Form inputs |
-| `lg` | 12px | Compact cards |
-| `xl` | 16px | Feature cards, pricing tiers |
-| `xxl` | 24px | Gradient orb cards |
-| `pill` | 9999px | All CTAs, badges |
-| `full` | 9999px | Voice icon circles, avatars |
-
----
-
-## Elevation
-
-| Level | Treatment | Use |
-|---|---|---|
-| Flat (canvas) | `canvas` | Body bands, footer |
-| Card | `surface-card` | Content cards |
-| Hairline border | 1px `hairline` | Card outlines |
-| Soft drop | `0 4px 16px rgba(0,0,0,0.04)` | Hovered cards |
-| Gradient orb | Radial gradient of `gradient-*` | Atmospheric depth |
-
----
-
-## Components
-
-### Top Navigation
-`top-nav` — Bg `canvas`, text `ink`, height 64px. Wordmark left, menu center, Sign In + "Try free" right.
-
-### Buttons
-| Component | Bg | Text | Border | Shape |
-|---|---|---|---|---|
-| `button-primary` | `primary` | `on-primary` | — | pill |
-| `button-primary-active` | `primary-active` | `on-primary` | — | pill |
-| `button-outline` | transparent | `ink` | 1px `hairline-strong` | pill |
-| `button-tertiary-text` | transparent | `ink` | — | inline |
-
-### Cards
-| Component | Bg | Rounded | Padding |
+### Neutrals (Kertas & Tinta)
+| Token | Value | Penggunaan | Kontras vs Ink (`#1A202C`) |
 |---|---|---|---|
-| `gradient-orb-card` | `canvas-soft` | `xxl` (24px) | 32px |
-| `feature-card` | `surface-card` | `xl` (16px) | 24px |
-| `product-card-stack` | `surface-card` | `xl` (16px) | 0 |
-| `testimonial-card` | `surface-card` | `xl` (16px) | 32px |
-| `audio-waveform-card` | `surface-card` | `xl` (16px) | 24px |
-| `pricing-tier-card` | `surface-card` | `xl` (16px) | 32px |
-| `pricing-tier-featured` | `surface-dark` | `xl` (16px) | 32px |
+| `paper-warm` | `#FFFBF4` | Latar kanvas utama (Hero, seksi editorial, alur kerja) | `15.82:1` |
+| `paper-cool` | `#F3F5F9` | Latar band pemisah (Fitur, Footer) | `14.95:1` |
+| `paper-card` | `#FFFFFF` | Kartu catatan putih dan tombol sekunder outline | `16.32:1` |
+| `ink` | `#1A202C` | Judul, border kartu (`1.5px`), ikon aktif, teks utama | — |
+| `ink-body` | `#4A5568` | Paragraf isi, subjudul, tautan navigasi & footer | `6.89:1` - `7.53:1` |
+| `ink-on-note` | `#334155` | Teks deskripsi di atas kartu pastel (`yellow`/`sky`/`mint`) | `7.22:1` - `8.52:1` |
+| `tape` | `rgba(255, 255, 255, 0.72)` | Aksen selotip masking di bagian atas kartu catatan | — |
 
-### Voice Library
-- `voice-row` — Transparent bg, 1px hairline divider. Icon + name + preview
-- `voice-icon-circular` — Bg `surface-strong`, rounded `full`, 32px
+### Brand Accent & Sticky-Note Surfaces
+| Token | Value | Penggunaan | Kontras teks `#1A202C` |
+|---|---|---|---|
+| `periwinkle` | `#B8C7FF` | CTA utama, kartu fitur 1, badge nomor langkah, ikon brand | `9.83:1` |
+| `periwinkle-hover` | `#A2B5FC` | State hover CTA utama | `8.20:1` |
+| `periwinkle-banner` | `#B3C3FC` | Banner CTA penutup | `9.42:1` |
+| `note-yellow` | `#FCE68B` | Sticky note checklist, CTA sekunder hero, kartu fitur 2 | `13.08:1` |
+| `note-yellow-hover` | `#F7DC6F` | State hover tombol kuning sekunder | — |
+| `note-sky` | `#B0DEF7` | Kartu inspirasi, kartu fitur 3, langkah 3 | `11.37:1` |
+| `note-mint` | `#D4F0DA` | Mini-kartu papan rencana & tag sekunder | `13.42:1` |
 
-### Forms & Tags
-- `text-input` — Bg `surface-card`, text `ink`, rounded `md` (8px), pad 12×16px, height 44px, 1px `hairline-strong` border
-- `badge-pill` — Bg `surface-strong`, text `ink`, type `caption-uppercase`, rounded `pill`, pad 4×10px
-
-### Bands
-- `hero-band` — Bg `canvas`, display-mega headline, two CTAs, atmospheric gradient orb
-- `cta-band` — Bg `canvas`, display-lg headline, single ink pill CTA, 96px padding
-- `footer` — Bg `canvas`, text `body`, 5-column, pad 64×48px
-
----
-
-## Layout
-
-- Max content width: ~1200px
-- Editorial body: 12-column grid
-- Feature cards: 2-up (desktop hero), 3-up (benefits)
-- Footer: 5-column
-- Section rhythm: 96px between bands
-- Card gaps: 16–24px
+### Prinsip Warna
+- **Dilarang** memakai gradien neon/ungu default AI atau *glow* latar belakang (`blur-3xl`).
+- **Dilarang** memakai *skeleton bar* abu-abu sebagai isi mockup; seluruh preview kartu memakai cuplikan teks catatan nyata.
+- **Border Tegas:** Kartu sticky note dan tombol utama menggunakan border `1.5px solid #1A202C` dengan bayangan offset padat ringan (`0 4px 0 rgba(26, 32, 44, 0.08)` atau `3px 4px 0 rgba(26, 32, 44, 0.08)`) untuk memberi kesan kertas fisik.
 
 ---
 
-## Responsive
+## 2. Tipografi
 
-| Breakpoint | Width | Key Changes |
+Menggunakan **Inter** (sudah dimuat di `_app.tsx` bobot `400`, `500`, `600`, `700`) agar konsisten dan cepat dimuat tanpa payload font tambahan.
+
+| Role | Ukuran | Weight | Line Height | Letter Spacing | Penggunaan |
+|---|---|---|---|---|---|
+| `hero-h1` | `clamp(2.25rem, 4.5vw, 3.75rem)` (`36px` - `60px`) | `700` | `1.05` | `-0.03em` | Judul utama hero (1 `<h1>` per halaman, `text-balance`) |
+| `section-h2` | `clamp(1.875rem, 3.2vw, 2.75rem)` (`30px` - `44px`) | `700` | `1.08` | `-0.025em` | Pembuka tiap seksi utama (`margin-bottom: 32px` sebelum paragraf) |
+| `card-h3` | `1.25rem` (`20px`) | `700` | `1.25` | `-0.015em` | Judul kartu fitur, kartu template, & langkah kerja |
+| `lead` | `1.125rem` (`18px`) | `400` | `1.6` | `0` | Subjudul hero & pembuka seksi (`max-w-[60ch]`) |
+| `body` | `1rem` (`16px`) | `400` | `1.55` | `0` | Teks paragraf utama & label tombol |
+| `support` | `0.875rem` - `0.9375rem` (`14px` - `15px`) | `400` - `500` | `1.5` | `0` | Deskripsi di dalam kartu & tautan footer (batas bawah `14px`) |
+| `micro-tag` | `0.75rem` (`12px`) | `600` | `1.2` | `0` | Hanya untuk label tag di dalam preview catatan & nomor `01`–`03` |
+
+---
+
+## 3. Skala Spasi & Tata Letak
+
+- **Skala 4-point:** `4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `64px`, `80px`, `96px`.
+- **Lebar Kanvas Kanonis:** `max-w-7xl` (`1280px`) dengan `px-5 sm:px-8` yang sejajar antara inner navbar dan seluruh seksi konten.
+- **Sticky Navbar Clearance:** Tinggi navbar `72px` (`h-[72px]`), padding atas hero `168px` pada desktop (`72px + 96px`), dan `scroll-mt-24` pada semua target anchor (`#fitur`, `#cara-kerja`, `#contoh`).
+- **Heading -> Paragraph:** Seluruh `<h1>` dan `<h2>` yang diikuti paragraf memakai `mb-8` (`32px`) atau `mb-4` ke blok pengantar sebelum `mb-8` ke konten seksi.
+
+---
+
+## 4. Radius & Elevasi
+
+| Elemen | Radius | Border & Shadow |
 |---|---|---|
-| Mobile | < 640px | h1 64→32px; 1-up cards; hamburger nav; orbs shrink |
-| Tablet | 640–1024px | h1 48px; 2-up cards |
-| Desktop | 1024–1280px | Full h1 64px; 3-up cards |
-| Wide | > 1280px | Content caps at 1200px |
-
-### Collapsing
-- Top nav → hamburger below 768px
-- Feature grid: 3-up → 2-up → 1-up
-- Gradient orbs reduce diameter but never disappear
+| Tombol CTA & Nav Auth | `12px` (`rounded-xl`) | Border `1.5px solid #1A202C` (opsional pada CTA), tinggi min `44px` (`min-h-[44px]`) |
+| Kartu Sticky Note & Langkah | `16px` (`rounded-2xl`) | Border `1.5px solid #1A202C`, offset shadow `shadow-[0_6px_0_rgba(26,32,44,0.06)]` |
+| Ikon Tile di dalam Kartu | `10px` (`rounded-[10px]`) | Border `1.5px solid #1A202C`, latar `#FFFFFF` (`outer 16px - pad/gap 6px`) |
+| Banner CTA Penutup | `24px` (`rounded-3xl`) | Latar `#B3C3FC`, border `1.5px solid rgba(26,32,44,0.16)` |
+| Tag Chip & Nomor Langkah | `9999px` (`rounded-full`) | Inline content-sized, tidak pernah full-width |
 
 ---
 
-## Do's and Don'ts
+## 5. Komponen Khas Landing Page
 
-### Do
-- Reserve `primary` for primary CTAs
-- Use Waldenburg Light weight 300 for every display headline
-- Use Inter at +0.15–0.18px tracking for body
-- Use gradient orbs (mint/peach/lavender/sky/rose) as decoration only
-- Use pill shape for every CTA and badge
-
-### Don't
-- Don't introduce saturated brand action color — ink pill is the only CTA color
-- Don't bold display copy — 300 is the editorial voice
-- Don't use gradient orbs as button fills, text colors, or component backgrounds
-- Don't use `rounded.none` on CTAs
-- Don't drop body Inter to weight 300
-- Don't extract CTA color from third-party widgets
+1. **Taped Sticky Card:** Kartu dengan border tinta `#1A202C`, selotip transparan di tengah atas (`w-14 h-4 -top-2`), dan rotasi halus (`-rotate-1` / `rotate-1`) hanya pada desktop (`lg:`) agar tidak memicu overflow di mobile.
+2. **Interactive Checklist Preview (Hero):** Kolase 3 kartu (kuning checklist interaktif yang bisa dicentang pengguna, biru preview lampiran media, dan putih catatan rapat dengan tag MyNotes) yang mewakili fitur nyata MyNotes.
+3. **Mobile Navigation:** Di bawah `md` (`768px`), link navigasi dan tombol auth berpindah ke tombol `"Menu"` berlabel jelas (`min-h-[44px]`, `aria-expanded`, dapat ditutup dengan `Escape`).
 
 ---
 
-## Known Gaps
+## 6. Cakupan Saat Ini & Rencana Berikutnya
 
-- Waldenburg is licensed → EB Garamond (300) / GT Sectra as substitutes
-- Animation timings (orb drift, waveform pulse, hero entrance) out of scope
-- In-product surfaces (voice library editor, agent playground) partially captured
-- Form validation states beyond focus not visible on captured surfaces
+- **Diterapkan sekarang:** Landing page ([src/pages/index.tsx](src/pages/index.tsx)) beserta komponen visual ([src/components/features/LandingArtwork.tsx](src/components/features/LandingArtwork.tsx)) menggunakan token mandiri agar tidak mengganggu halaman aplikasi yang ada.
+- **Tahap berikutnya (ditunda sesuai arahan user):** Penyelarasan halaman `/login`, `/register`, serta dukungan tema gelap (Dark Mode) dengan palet Paper & Sticky-Note.

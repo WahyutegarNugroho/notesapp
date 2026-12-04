@@ -40,68 +40,85 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-1 p-2 bg-surface-card border-b border-hairline rounded-t-md">
+    <div
+      role="toolbar"
+      aria-label="Alat format teks"
+      className="flex flex-wrap items-center gap-1 p-2 bg-[#F3F5F9] dark:bg-[#1B1F2A] border-b border-[#1A202C]/15 dark:border-[#94A3B8]/25 rounded-t-xl"
+    >
       <button
         type="button"
+        aria-label="Tebal"
+        aria-pressed={editor.isActive('bold')}
         onClick={() => editor.chain().focus().toggleBold().run()}
         disabled={!editor.can().chain().focus().toggleBold().run()}
-        className={`p-2 rounded-pill transition-colors ${editor.isActive('bold') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
+        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('bold') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
         title="Tebal (Ctrl+B)"
       >
-        <Bold className="w-4 h-4" />
+        <Bold className="w-4 h-4" aria-hidden="true" />
       </button>
       <button
         type="button"
+        aria-label="Miring"
+        aria-pressed={editor.isActive('italic')}
         onClick={() => editor.chain().focus().toggleItalic().run()}
         disabled={!editor.can().chain().focus().toggleItalic().run()}
-        className={`p-2 rounded-pill transition-colors ${editor.isActive('italic') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
+        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('italic') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
         title="Miring (Ctrl+I)"
       >
-        <Italic className="w-4 h-4" />
+        <Italic className="w-4 h-4" aria-hidden="true" />
       </button>
       <button
         type="button"
+        aria-label="Coret"
+        aria-pressed={editor.isActive('strike')}
         onClick={() => editor.chain().focus().toggleStrike().run()}
         disabled={!editor.can().chain().focus().toggleStrike().run()}
-        className={`p-2 rounded-pill transition-colors ${editor.isActive('strike') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
+        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('strike') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
         title="Coret (Ctrl+Shift+X)"
       >
-        <Strikethrough className="w-4 h-4" />
+        <Strikethrough className="w-4 h-4" aria-hidden="true" />
       </button>
-      <div className="w-px h-6 bg-hairline mx-1" />
+      <div className="w-px h-6 bg-[#1A202C]/15 dark:bg-[#94A3B8]/25 mx-1" aria-hidden="true" />
       <button
         type="button"
+        aria-label="Daftar poin"
+        aria-pressed={editor.isActive('bulletList')}
         onClick={() => editor.chain().focus().toggleBulletList().run()}
-        className={`p-2 rounded-pill transition-colors ${editor.isActive('bulletList') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
+        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('bulletList') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
         title="Daftar (Ctrl+Shift+8)"
       >
-        <List className="w-4 h-4" />
+        <List className="w-4 h-4" aria-hidden="true" />
       </button>
       <button
         type="button"
+        aria-label="Daftar angka"
+        aria-pressed={editor.isActive('orderedList')}
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        className={`p-2 rounded-pill transition-colors ${editor.isActive('orderedList') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
+        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('orderedList') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
         title="Daftar Angka (Ctrl+Shift+7)"
       >
-        <ListOrdered className="w-4 h-4" />
+        <ListOrdered className="w-4 h-4" aria-hidden="true" />
       </button>
       <button
         type="button"
+        aria-label="Daftar tugas"
+        aria-pressed={editor.isActive('taskList')}
         onClick={() => editor.chain().focus().toggleTaskList().run()}
-        className={`p-2 rounded-pill transition-colors ${editor.isActive('taskList') ? 'bg-surface-strong text-ink' : 'text-body hover:bg-surface-strong'}`}
+        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('taskList') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
         title="Tugas"
       >
-        <CheckSquare className="w-4 h-4" />
+        <CheckSquare className="w-4 h-4" aria-hidden="true" />
       </button>
-      <div className="w-px h-6 bg-hairline mx-1" />
+      <div className="w-px h-6 bg-[#1A202C]/15 dark:bg-[#94A3B8]/25 mx-1" aria-hidden="true" />
       <button
         type="button"
+        aria-label="Sisipkan gambar"
         onClick={() => fileInputRef.current?.click()}
         disabled={isUploading}
-        className="p-2 rounded-pill transition-colors text-body hover:bg-surface-strong disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C] disabled:opacity-50 disabled:cursor-not-allowed"
         title="Sisipkan Gambar"
       >
-        {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}
+        {isUploading ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <ImageIcon className="w-4 h-4" aria-hidden="true" />}
       </button>
       <input
         type="file"
@@ -149,7 +166,7 @@ export const RichTextEditor = ({ content, onChange }: { content: string, onChang
     content,
     editorProps: {
       attributes: {
-        class: 'prose prose-zinc dark:prose-invert max-w-none min-h-[200px] w-full bg-background px-4 py-3 text-sm focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 resize-none leading-relaxed',
+        class: 'prose prose-zinc dark:prose-invert max-w-none min-h-[200px] w-full bg-white dark:bg-[#232836] px-4 py-3 text-base text-[#1A202C] dark:text-[#F1F5F9] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 resize-none leading-relaxed',
       },
     },
     onUpdate: ({ editor }) => {
@@ -166,7 +183,7 @@ export const RichTextEditor = ({ content, onChange }: { content: string, onChang
   }, [editor, content]);
 
   return (
-    <div className="rounded-md border border-border focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background overflow-hidden">
+    <div className="rounded-xl border-[1.5px] border-[#64748B] dark:border-[#94A3B8] focus-within:border-[#1A202C] dark:focus-within:border-[#F1F5F9] focus-within:ring-2 focus-within:ring-[#1A202C] dark:focus-within:ring-[#F1F5F9] overflow-hidden bg-white dark:bg-[#232836]">
       <MenuBar editor={editor} />
       <EditorContent editor={editor} />
     </div>

@@ -1,22 +1,18 @@
-import { supabase } from '../services/supabase';
-
-export const getAuthHeader = async () => {
-  const { data: { session } } = await supabase.auth.getSession();
-  return {
-    'Authorization': `Bearer ${session?.access_token}`,
-    'Content-Type': 'application/json'
-  };
-};
-
 export const apiFetch = async (url: string, options: RequestInit = {}) => {
-  const headers = await getAuthHeader();
-  
+  const isFormData =
+    typeof FormData !== 'undefined' && options.body instanceof FormData;
+
+  const baseHeaders: Record<string, string> = isFormData
+    ? {}
+    : { 'Content-Type': 'application/json' };
+
   const response = await fetch(url, {
     ...options,
+    credentials: 'include',
     headers: {
-      ...headers,
-      ...options.headers,
-    }
+      ...baseHeaders,
+      ...(options.headers as Record<string, string> | undefined),
+    },
   });
 
   if (!response.ok) {

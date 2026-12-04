@@ -1,106 +1,221 @@
 import React from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
 import type { GetServerSideProps } from 'next';
 import { prisma } from '../../lib/prisma';
-import { BookText } from 'lucide-react';
 import { format } from 'date-fns';
 import { id as idLocale } from 'date-fns/locale';
 import { TagBadge } from '../../components/features/TagBadge';
 import { MediaPreview } from '../../components/features/MediaPreview';
-import Link from 'next/link';
+import { TapeStrip } from '../../components/features/LandingArtwork';
 import type { NoteWithRelations } from '../../types/frontend';
+import { sanitizeNoteHtml } from '../../lib/sanitizeHtml';
+import { ArrowLeft, BookText, Globe, Paperclip, Tag } from 'lucide-react';
 
 interface PublicNoteProps {
   note: NoteWithRelations | null;
   error?: string;
 }
 
+function getMetaDescription(html: string | null): string {
+  if (!html) return 'Catatan publik yang dibagikan melalui MyNotes.';
+  const plain = html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!plain) return 'Catatan publik yang dibagikan melalui MyNotes.';
+  return plain.length > 160 ? `${plain.slice(0, 157)}...` : plain;
+}
+
 export default function PublicNote({ note, error }: PublicNoteProps) {
   if (error || !note) {
+    const isServerError = error === 'Internal Server Error';
     return (
-      <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-4">
-        <div className="text-center">
-          <h1 className="font-heading text-6xl font-light text-ink mb-4">404</h1>
-          <p className="text-body mb-6">
-            Catatan tidak ditemukan atau tidak lagi dibagikan ke publik.
+      <div
+        lang="id"
+        className="min-h-screen bg-[#FFFBF4] dark:bg-[#13161E] text-[#1A202C] dark:text-[#F1F5F9] flex flex-col items-center justify-center px-5 py-12 font-sans antialiased"
+      >
+        <Head>
+          <title>
+            {isServerError ? 'Terjadi Kesalahan' : 'Catatan Tidak Ditemukan'} | MyNotes
+          </title>
+          <meta httpEquiv="content-language" content="id" />
+        </Head>
+
+        <div className="relative w-full max-w-md rounded-2xl border-[1.5px] border-[#1A202C] bg-[#FCE68B] p-8 text-center shadow-[0_6px_0_rgba(26,32,44,0.08)]">
+          <TapeStrip />
+          <div className="w-12 h-12 rounded-xl border-[1.5px] border-[#1A202C] bg-white flex items-center justify-center mx-auto mb-4">
+            <BookText className="w-6 h-6 text-[#1A202C]" aria-hidden="true" />
+          </div>
+          <h1 className="text-2xl font-bold text-[#1A202C] mb-2">
+            {isServerError ? 'Gagal memuat catatan' : 'Catatan tidak ditemukan'}
+          </h1>
+          <p className="text-[15px] text-[#334155] leading-relaxed mb-6">
+            {isServerError
+              ? 'Terjadi gangguan saat mengambil catatan publik. Silakan muat ulang beberapa saat lagi.'
+              : 'Catatan ini tidak tersedia atau akses publiknya telah dinonaktifkan oleh pemiliknya.'}
           </p>
-          <Link href="/">
-            <span className="text-ink hover:underline">Kembali ke Beranda</span>
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl border-[1.5px] border-[#1A202C] bg-[#B8C7FF] text-base font-semibold text-[#1A202C] shadow-[0_3px_0_#1A202C] hover:bg-[#A2B5FC] active:translate-y-px transition-all whitespace-nowrap"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kembali ke Beranda</span>
           </Link>
         </div>
       </div>
     );
   }
 
+  const metaDescription = getMetaDescription(note.content);
+  const previewImage = note.attachments?.find((a) => a.file_type.startsWith('image/'))?.file_url;
+
   return (
-    <div className="min-h-screen bg-canvas py-12 px-4 sm:px-6 lg:px-8">
+    <div
+      lang="id"
+      className="min-h-screen bg-[#FFFBF4] dark:bg-[#13161E] text-[#1A202C] dark:text-[#F1F5F9] font-sans antialiased flex flex-col"
+    >
       <Head>
-        <title>{note.title} | Notes App (Publik)</title>
+        <title>{note.title} | MyNotes</title>
+        <meta httpEquiv="content-language" content="id" />
+        <meta name="description" content={metaDescription} />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={`${note.title} | MyNotes`} />
+        <meta property="og:description" content={metaDescription} />
+        {previewImage && <meta property="og:image" content={previewImage} />}
+        <meta name="twitter:card" content={previewImage ? 'summary_large_image' : 'summary'} />
+        <meta name="twitter:title" content={`${note.title} | MyNotes`} />
+        <meta name="twitter:description" content={metaDescription} />
+        {previewImage && <meta name="twitter:image" content={previewImage} />}
       </Head>
 
-      <div className="max-w-4xl mx-auto">
-        {/* Simple Header */}
-        <div className="flex items-center justify-center mb-10">
-          <BookText className="w-5 h-5 text-ink mr-3" />
-          <span className="font-heading text-xl font-light text-ink">Notes App</span>
-        </div>
+      <a
+        href="#public-note-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-xl focus:bg-[#1A202C] focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Langsung ke isi catatan
+      </a>
 
-        <div className="bg-surface-card rounded-xl border border-hairline overflow-hidden">
-          <div className="p-8 sm:p-12">
-            <h1 className="font-heading text-4xl font-light text-ink mb-4 tracking-tight leading-tight">
-              {note.title}
-            </h1>
-            <div className="text-sm font-medium text-body mb-10 pb-6 border-b border-hairline">
-              Terakhir diubah: {format(new Date(note.updated_at), 'd MMMM yyyy, HH:mm', { locale: idLocale })}
-            </div>
+      {/* Clean Public Header */}
+      <header className="border-b border-[#1A202C]/10 dark:border-[#94A3B8]/20 bg-[#FFFBF4]/95 dark:bg-[#13161E]/95">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 min-h-[44px] pr-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A202C] dark:focus-visible:ring-[#F1F5F9]"
+          >
+            <span
+              aria-hidden="true"
+              className="w-9 h-9 rounded-[10px] border-[1.5px] border-[#1A202C] bg-[#B8C7FF] flex items-center justify-center -rotate-6 shadow-[0_2px_0_#1A202C]"
+            >
+              <BookText className="w-4 h-4 text-[#1A202C]" strokeWidth={2} />
+            </span>
+            <span className="text-xl font-bold tracking-tight text-[#1A202C] dark:text-[#F1F5F9]">
+              MyNotes
+            </span>
+          </Link>
+
+          <Link
+            href="/register"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border-[1.5px] border-[#1A202C] bg-[#B8C7FF] text-sm font-semibold text-[#1A202C] shadow-[0_2px_0_#1A202C] hover:bg-[#A2B5FC] active:translate-y-px transition-all whitespace-nowrap"
+          >
+            Buat Catatan Gratis
+          </Link>
+        </div>
+      </header>
+
+      <main id="public-note-main" className="flex-1 py-8 sm:py-12 px-5 sm:px-8">
+        <div className="max-w-3xl mx-auto space-y-8">
+          <article className="relative rounded-2xl border-[1.5px] border-[#1A202C] dark:border-[#94A3B8] bg-white dark:bg-[#232836] p-6 sm:p-10 shadow-[0_6px_0_rgba(26,32,44,0.08)] dark:shadow-[0_6px_0_rgba(0,0,0,0.35)]">
+            <TapeStrip />
+
+            <header className="pb-6 mb-8 border-b border-[#1A202C]/15 dark:border-[#94A3B8]/25">
+              <h1 className="text-2xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-[#1A202C] dark:text-[#F1F5F9] mb-4 text-balance">
+                {note.title}
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-3 text-sm font-medium text-[#4A5568] dark:text-[#CBD5E1] tabular-nums">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1A202C]/25 bg-[#D4F0DA] px-3 py-0.5 text-xs font-semibold text-[#1A202C]">
+                  <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Catatan Publik</span>
+                </span>
+                <span>
+                  Terakhir diubah:{' '}
+                  {format(new Date(note.updated_at), 'd MMMM yyyy, HH:mm', { locale: idLocale })}
+                </span>
+              </div>
+            </header>
 
             <div
-              className="prose prose-zinc dark:prose-invert max-w-none mb-12 text-body leading-relaxed text-lg tiptap-content"
-              dangerouslySetInnerHTML={{ __html: note.content || '<span class="italic text-muted-soft">Tidak ada isi catatan.</span>' }}
+              className="prose prose-zinc dark:prose-invert max-w-[68ch] text-[#1A202C] dark:text-[#F1F5F9] leading-[1.7] text-base sm:text-[17px] tiptap-content mb-10"
+              dangerouslySetInnerHTML={{
+                __html:
+                  note.content ||
+                  '<p class="italic text-[#4A5568] dark:text-[#CBD5E1]">Tidak ada isi catatan.</p>',
+              }}
             />
 
             {/* Tags */}
             {note.note_tags && note.note_tags.length > 0 && (
-              <div className="mb-12">
-                <h3 className="text-xs font-semibold text-muted uppercase tracking-wider mb-4">Tag</h3>
+              <section
+                aria-label="Tag catatan"
+                className="pt-6 border-t border-[#1A202C]/10 dark:border-[#94A3B8]/20 mb-8"
+              >
+                <h2 className="text-sm font-bold text-[#1A202C] dark:text-[#F1F5F9] flex items-center gap-2 mb-3">
+                  <Tag className="w-4 h-4" aria-hidden="true" />
+                  <span>Tag</span>
+                </h2>
                 <div className="flex flex-wrap gap-2">
                   {note.note_tags.map((nt) => (
                     <TagBadge key={nt.tag.id} name={nt.tag.name} />
                   ))}
                 </div>
-              </div>
+              </section>
             )}
 
             {/* Attachments */}
             {note.attachments && note.attachments.length > 0 && (
-              <div>
-                <h3 className="text-xs font-semibold text-muted uppercase tracking-wider mb-4">
-                  Lampiran ({note.attachments.length})
-                </h3>
+              <section
+                aria-label="Lampiran catatan"
+                className="pt-6 border-t border-[#1A202C]/10 dark:border-[#94A3B8]/20"
+              >
+                <h2 className="text-sm font-bold text-[#1A202C] dark:text-[#F1F5F9] flex items-center gap-2 mb-4 tabular-nums">
+                  <Paperclip className="w-4 h-4" aria-hidden="true" />
+                  <span>Lampiran ({note.attachments.length})</span>
+                </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {note.attachments.map((att) => (
-                    <div key={att.id} className="relative rounded-xl overflow-hidden border border-hairline">
-                      <MediaPreview fileUrl={att.file_url} fileType={att.file_type} />
-                    </div>
+                  {note.attachments.map((att, index) => (
+                    <MediaPreview
+                      key={att.id}
+                      fileUrl={att.file_url}
+                      fileType={att.file_type}
+                      altText={`Lampiran ${index + 1} untuk ${note.title}`}
+                    />
                   ))}
                 </div>
-              </div>
+              </section>
             )}
-          </div>
+          </article>
 
-          {/* Banner */}
-          <div className="bg-surface-strong p-6 text-center border-t border-hairline">
-            <p className="text-sm text-body">
-              Catatan ini dibagikan secara publik menggunakan <span className="font-semibold text-ink">Notes App</span>.
-            </p>
-            <Link href="/">
-              <span className="inline-block mt-2 text-ink hover:underline font-medium text-sm">
-                Buat catatan Anda sendiri gratis &rarr;
-              </span>
+          {/* Sticky-Note Footer Callout */}
+          <aside className="rounded-2xl border-[1.5px] border-[#1A202C] bg-[#F3F5F9] dark:bg-[#1B1F2A] dark:border-[#94A3B8] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-base font-bold text-[#1A202C] dark:text-[#F1F5F9]">
+                Dibagikan melalui MyNotes
+              </p>
+              <p className="text-sm text-[#4A5568] dark:text-[#CBD5E1] mt-0.5">
+                Buat catatan Anda sendiri dalam folder yang rapi dan bagikan kapan saja.
+              </p>
+            </div>
+            <Link
+              href="/register"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl border-[1.5px] border-[#1A202C] bg-[#FCE68B] text-sm font-semibold text-[#1A202C] shadow-[0_2px_0_#1A202C] hover:bg-[#F7DC6F] active:translate-y-px transition-all whitespace-nowrap shrink-0"
+            >
+              Mulai Menulis Gratis
             </Link>
-          </div>
+          </aside>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
@@ -114,39 +229,40 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       include: {
         attachments: true,
         note_tags: {
-          include: { tag: true }
-        }
-      }
+          include: { tag: true },
+        },
+      },
     });
 
-    if (!note || !note.is_public) {
-      return { props: { error: 'Not found' } };
+    if (!note || !note.is_public || note.deleted_at !== null) {
+      context.res.statusCode = 404;
+      return { props: { note: null, error: 'Not found' } };
     }
 
     const safeNote: NoteWithRelations = {
       id: note.id,
-      user_id: note.user_id,
+      user_id: '',
       folder_id: note.folder_id,
       title: note.title,
-      content: note.content,
+      content: note.content ? sanitizeNoteHtml(note.content) : null,
       is_public: note.is_public,
       public_slug: note.public_slug,
       reminder_at: note.reminder_at ? note.reminder_at.toISOString() : null,
       created_at: note.created_at.toISOString(),
       updated_at: note.updated_at.toISOString(),
-      attachments: note.attachments.map(a => ({
+      attachments: note.attachments.map((a) => ({
         id: a.id,
         note_id: a.note_id,
         file_url: a.file_url,
         file_type: a.file_type,
         created_at: a.created_at.toISOString(),
       })),
-      note_tags: note.note_tags.map(nt => ({
+      note_tags: note.note_tags.map((nt) => ({
         note_id: nt.note_id,
         tag_id: nt.tag_id,
         tag: {
           id: nt.tag.id,
-          user_id: nt.tag.user_id,
+          user_id: '',
           name: nt.tag.name,
         },
       })),
@@ -154,10 +270,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
     return {
       props: {
-        note: safeNote
-      }
+        note: safeNote,
+      },
     };
   } catch {
-    return { props: { error: 'Internal Server Error' } };
+    context.res.statusCode = 500;
+    return { props: { note: null, error: 'Internal Server Error' } };
   }
 };

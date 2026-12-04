@@ -1,30 +1,86 @@
+import crypto from 'crypto';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { prisma } from '../../../lib/prisma';
 import { supabase } from '../../../services/supabase';
 import { extractStoragePathFromUrl, extractStoragePathsFromContent } from '../../../utils/extractUrls';
+
+const MAX_LIST_DEPTH = 3;
+
+async function collectUserStorageFiles(prefix: string, depth = 0): Promise<string[]> {
+  if (depth > MAX_LIST_DEPTH) return [];
+
+  const collected: string[] = [];
+  let offset = 0;
+  const limit = 100;
+  let hasMore = true;
+
+  while (hasMore) {
+    const { data: entries, error: listError } = await supabase.storage
+      .from('attachments')
+      .list(prefix, { limit, offset, sortBy: { column: 'name', order: 'asc' } });
+
+    if (listError) {
+      console.error(`Error listing storage for prefix ${prefix}:`, listError);
+      break;
+    }
+
+    if (!entries || entries.length === 0) {
+      hasMore = false;
+      continue;
+    }
+
+    for (const entry of entries) {
+      if (entry.name === '.emptyFolderPlaceholder') continue;
+      const fullPath = `${prefix}/${entry.name}`;
+      if (entry.id === null) {
+        const nested = await collectUserStorageFiles(fullPath, depth + 1);
+        collected.push(...nested);
+      } else {
+        collected.push(fullPath);
+      }
+    }
+
+    offset += entries.length;
+    if (entries.length < limit) {
+      hasMore = false;
+    }
+  }
+
+  return collected;
+}
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST' && req.method !== 'GET') {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  const authHeader = req.headers.authorization;
-  if (process.env.CRON_SECRET && authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  const expectedSecret = process.env.CRON_SECRET;
+  if (!expectedSecret) {
+    return res.status(500).json({ error: 'CRON_SECRET is not configured' });
+  }
+
+  const expectedHeader = `Bearer ${expectedSecret}`;
+  const authHeader = req.headers.authorization || '';
+  const isAuthorized =
+    authHeader.length === expectedHeader.length &&
+    crypto.timingSafeEqual(Buffer.from(authHeader), Buffer.from(expectedHeader));
+
+  if (!isAuthorized) {
     return res.status(401).json({ error: 'Unauthorized Cron Trigger' });
   }
 
   try {
     const allNotes = await prisma.note.findMany({
-      select: { id: true, content: true, user_id: true }
+      select: { id: true, content: true, user_id: true },
     });
 
     const allAttachments = await prisma.attachment.findMany({
-      select: { id: true, file_url: true, note_id: true }
+      select: { id: true, file_url: true, note_id: true },
     });
 
     const dbPaths = new Set(
       allAttachments
-        .map(a => extractStoragePathFromUrl(a.file_url))
+        .map((a) => extractStoragePathFromUrl(a.file_url))
         .filter(Boolean) as string[]
     );
 
@@ -35,41 +91,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const activePaths = new Set([...dbPaths, ...inlinePaths]);
-
-    const userIds = [...new Set(allNotes.map(n => n.user_id))];
+    const userIds = [...new Set(allNotes.map((n) => n.user_id))];
 
     const storagePaths: string[] = [];
-
     for (const userId of userIds) {
-      let offset = 0;
-      const limit = 100;
-      let hasMore = true;
-
-      while (hasMore) {
-        const { data: files, error: listError } = await supabase.storage
-          .from('attachments')
-          .list(userId, { limit, offset, sortBy: { column: 'name', order: 'asc' } });
-
-        if (listError) {
-          console.error(`Error listing storage for user ${userId}:`, listError);
-          break;
-        }
-
-        if (!files || files.length === 0) {
-          hasMore = false;
-        } else {
-          for (const file of files) {
-            if (file.name === '.emptyFolderPlaceholder') continue;
-            const fullPath = `${userId}/${file.name}`;
-            storagePaths.push(fullPath);
-          }
-          offset += files.filter(f => f.name !== '.emptyFolderPlaceholder').length;
-          if (files.length < limit) hasMore = false;
-        }
-      }
+      const files = await collectUserStorageFiles(userId);
+      storagePaths.push(...files);
     }
 
-    const orphanPaths = storagePaths.filter(p => !activePaths.has(p));
+    const orphanPaths = storagePaths.filter((p) => !activePaths.has(p));
 
     const deletedPaths: string[] = [];
     if (orphanPaths.length > 0) {

@@ -1,4 +1,5 @@
 import useSWRInfinite from 'swr/infinite';
+import { mutate as globalMutate } from 'swr';
 import { useAuth } from '../contexts/AuthContext';
 import { Database } from '../types/database.types';
 import { toast } from 'sonner';
@@ -25,7 +26,12 @@ interface PageData {
   nextCursor: string | null;
 }
 
-export const useNotes = (searchQuery: string = '', activeTag: string | null = null) => {
+export const useNotes = (
+  searchQuery: string = '',
+  activeTag: string | null = null,
+  folderId: string | null = null,
+  reminderOnly: boolean = false
+) => {
   const { user } = useAuth();
 
   const fetcher = async (url: string): Promise<PageData> => {
@@ -48,6 +54,8 @@ export const useNotes = (searchQuery: string = '', activeTag: string | null = nu
     const queryParams = new URLSearchParams();
     if (searchQuery) queryParams.append('search', searchQuery);
     if (activeTag) queryParams.append('tag', activeTag);
+    if (folderId) queryParams.append('folder_id', folderId);
+    if (reminderOnly) queryParams.append('reminder', 'true');
     if (pageIndex > 0 && previousPageData?.nextCursor) queryParams.append('cursor', previousPageData.nextCursor);
 
     return `/api/notes?${queryParams.toString()}`;
@@ -59,15 +67,26 @@ export const useNotes = (searchQuery: string = '', activeTag: string | null = nu
   const isReachingEnd = data && data[data.length - 1]?.nextCursor === null;
   const isLoadingMore = isLoading || (size > 0 && data && typeof data[size - 1] === 'undefined');
 
-  const createNote = async (title: string, content: string, tags: string[] = []) => {
+  const createNote = async (
+    title: string,
+    content: string,
+    tags: string[] = [],
+    targetFolderId: string | null = null
+  ) => {
     if (!user) return null;
     try {
       const data = await apiFetch('/api/notes', {
         method: 'POST',
-        body: JSON.stringify({ title, content, tags })
+        body: JSON.stringify({
+          title,
+          content,
+          tags,
+          ...(targetFolderId ? { folder_id: targetFolderId } : {}),
+        })
       });
       
       mutate();
+      globalMutate('/api/tags');
       toast.success('Catatan berhasil dibuat!');
       return data;
     } catch (err: unknown) {
@@ -105,6 +124,7 @@ export const useNotes = (searchQuery: string = '', activeTag: string | null = nu
       });
       
       mutate();
+      globalMutate('/api/tags');
       toast.success('Catatan berhasil dihapus!');
     } catch (err: unknown) {
       handleApiError(err, 'Gagal menghapus catatan');

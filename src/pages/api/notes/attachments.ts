@@ -4,6 +4,7 @@ import { AttachmentCreateSchema } from '../../../lib/validations';
 import { validateUploadRequestSize } from '../../../lib/serverFileValidator';
 import { z } from 'zod';
 import { requireAuth } from '../../../lib/apiAuth';
+import { isAllowedAttachmentStorageUrl } from '../../../lib/sanitizeHtml';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
@@ -17,6 +18,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     validateUploadRequestSize(req);
 
     const parsed = AttachmentCreateSchema.parse(req.body);
+    if (!isAllowedAttachmentStorageUrl(parsed.file_url)) {
+      return res.status(400).json({ error: 'URL file harus berasal dari penyimpanan lampiran aplikasi.' });
+    }
     
     // Verifikasi kepemilikan note
     const note = await prisma.note.findUnique({ where: { id: parsed.note_id } });

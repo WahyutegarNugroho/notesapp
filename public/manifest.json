@@ -1,16 +1,21 @@
 {
-  "name": "Notes App",
-  "short_name": "Notes",
-  "description": "Tempat Terbaik Untuk Menyimpan Ide Brilian Anda.",
+  "name": "MyNotes",
+  "short_name": "MyNotes",
+  "description": "Aplikasi catatan web dengan editor terstruktur, folder bertingkat, dan tautan publik.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4f46e5",
+  "background_color": "#FFFBF4",
+  "theme_color": "#B8C7FF",
   "icons": [
     {
       "src": "/icon.png",
       "sizes": "192x192",
       "type": "image/png"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
