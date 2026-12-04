@@ -70,7 +70,7 @@
   --font-sans: var(--font-inter), 'Inter', sans-serif;
   --font-serif: var(--font-serif), 'EB Garamond', 'Times New Roman', serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-serif);
+  --font-heading: var(--font-inter), 'Inter', sans-serif;
 
   --color-canvas: var(--canvas);
   --color-canvas-soft: var(--canvas-soft);
@@ -199,8 +199,11 @@ body {
   html {
     @apply font-sans;
   }
-  a, button, [role="button"], input, textarea, select {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  a, button, [role="button"] {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A202C] dark:focus-visible:ring-[#F1F5F9] focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  input, textarea, select {
+    @apply focus-visible:outline-none;
   }
 }
 
@@ -215,11 +218,14 @@ body {
 
 /* Tiptap Placeholder */
 .tiptap p.is-editor-empty:first-child::before {
-  color: var(--muted-soft);
+  color: #64748B;
   content: attr(data-placeholder);
   float: left;
   height: 0;
   pointer-events: none;
+}
+.dark .tiptap p.is-editor-empty:first-child::before {
+  color: #94A3B8;
 }
 
 .tiptap ul, .tiptap-content ul {

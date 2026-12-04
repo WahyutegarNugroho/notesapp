@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { AppProps } from 'next/app';
 import { Inter, EB_Garamond } from 'next/font/google';
 import { AuthProvider } from '../contexts/AuthContext';
@@ -21,8 +22,16 @@ const ebGaramond = EB_Garamond({
 });
 
 export default function App({ Component, pageProps }: AppProps) {
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add(inter.variable, ebGaramond.variable);
+    return () => {
+      root.classList.remove(inter.variable, ebGaramond.variable);
+    };
+  }, []);
+
   return (
-    <div className={`${inter.variable} ${ebGaramond.variable}`}>
+    <div className={`${inter.variable} ${ebGaramond.variable} font-sans`}>
       <ThemeProvider 
         attribute="class" 
         defaultTheme="system" 

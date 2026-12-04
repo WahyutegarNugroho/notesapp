@@ -13,6 +13,14 @@ import { useRef, useEffect } from 'react';
 import { toast } from 'sonner';
 import getSuggestion from './suggestion';
 
+function getToolbarButtonClass(isActive: boolean): string {
+  return `inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A202C] dark:focus-visible:ring-[#F1F5F9] ${
+    isActive
+      ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border-[#1A202C] shadow-[0_2px_0_#1A202C]'
+      : 'border-transparent text-[#334155] dark:text-[#E2E8F0] hover:bg-white dark:hover:bg-[#232836] hover:border-[#1A202C]/25 dark:hover:border-[#94A3B8]/40 hover:text-[#1A202C] dark:hover:text-white'
+  }`;
+}
+
 const MenuBar = ({ editor }: { editor: Editor | null }) => {
   const { uploadFile, isUploading } = useStorage();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -43,7 +51,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
     <div
       role="toolbar"
       aria-label="Alat format teks"
-      className="flex flex-wrap items-center gap-1 p-2 bg-[#F3F5F9] dark:bg-[#1B1F2A] border-b border-[#1A202C]/15 dark:border-[#94A3B8]/25 rounded-t-xl"
+      className="flex flex-wrap items-center gap-1.5 px-2.5 py-2 bg-[#F3F5F9] dark:bg-[#161A23] border-b border-[#1A202C]/15 dark:border-[#94A3B8]/25"
     >
       <button
         type="button"
@@ -51,7 +59,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         aria-pressed={editor.isActive('bold')}
         onClick={() => editor.chain().focus().toggleBold().run()}
         disabled={!editor.can().chain().focus().toggleBold().run()}
-        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('bold') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
+        className={getToolbarButtonClass(editor.isActive('bold'))}
         title="Tebal (Ctrl+B)"
       >
         <Bold className="w-4 h-4" aria-hidden="true" />
@@ -62,7 +70,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         aria-pressed={editor.isActive('italic')}
         onClick={() => editor.chain().focus().toggleItalic().run()}
         disabled={!editor.can().chain().focus().toggleItalic().run()}
-        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('italic') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
+        className={getToolbarButtonClass(editor.isActive('italic'))}
         title="Miring (Ctrl+I)"
       >
         <Italic className="w-4 h-4" aria-hidden="true" />
@@ -73,18 +81,20 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         aria-pressed={editor.isActive('strike')}
         onClick={() => editor.chain().focus().toggleStrike().run()}
         disabled={!editor.can().chain().focus().toggleStrike().run()}
-        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('strike') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
+        className={getToolbarButtonClass(editor.isActive('strike'))}
         title="Coret (Ctrl+Shift+X)"
       >
         <Strikethrough className="w-4 h-4" aria-hidden="true" />
       </button>
-      <div className="w-px h-6 bg-[#1A202C]/15 dark:bg-[#94A3B8]/25 mx-1" aria-hidden="true" />
+
+      <div className="w-px h-6 bg-[#1A202C]/15 dark:bg-[#94A3B8]/25 mx-0.5" aria-hidden="true" />
+
       <button
         type="button"
         aria-label="Daftar poin"
         aria-pressed={editor.isActive('bulletList')}
         onClick={() => editor.chain().focus().toggleBulletList().run()}
-        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('bulletList') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
+        className={getToolbarButtonClass(editor.isActive('bulletList'))}
         title="Daftar (Ctrl+Shift+8)"
       >
         <List className="w-4 h-4" aria-hidden="true" />
@@ -94,7 +104,7 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         aria-label="Daftar angka"
         aria-pressed={editor.isActive('orderedList')}
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('orderedList') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
+        className={getToolbarButtonClass(editor.isActive('orderedList'))}
         title="Daftar Angka (Ctrl+Shift+7)"
       >
         <ListOrdered className="w-4 h-4" aria-hidden="true" />
@@ -104,21 +114,30 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
         aria-label="Daftar tugas"
         aria-pressed={editor.isActive('taskList')}
         onClick={() => editor.chain().focus().toggleTaskList().run()}
-        className={`inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors ${editor.isActive('taskList') ? 'bg-[var(--paper-accent,#B8C7FF)] text-[#1A202C] border border-[#1A202C]' : 'text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C]'}`}
+        className={getToolbarButtonClass(editor.isActive('taskList'))}
         title="Tugas"
       >
         <CheckSquare className="w-4 h-4" aria-hidden="true" />
       </button>
-      <div className="w-px h-6 bg-[#1A202C]/15 dark:bg-[#94A3B8]/25 mx-1" aria-hidden="true" />
+
+      <div className="w-px h-6 bg-[#1A202C]/15 dark:bg-[#94A3B8]/25 mx-0.5" aria-hidden="true" />
+
       <button
         type="button"
         aria-label="Sisipkan gambar"
         onClick={() => fileInputRef.current?.click()}
         disabled={isUploading}
-        className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg transition-colors text-[#4A5568] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#232836] hover:text-[#1A202C] disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-0 sm:px-2.5 rounded-lg border border-transparent text-[#334155] dark:text-[#E2E8F0] hover:bg-white dark:hover:bg-[#232836] hover:border-[#1A202C]/25 dark:hover:border-[#94A3B8]/40 hover:text-[#1A202C] dark:hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         title="Sisipkan Gambar"
       >
-        {isUploading ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <ImageIcon className="w-4 h-4" aria-hidden="true" />}
+        {isUploading ? (
+          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <ImageIcon className="w-4 h-4" aria-hidden="true" />
+        )}
+        <span className="hidden sm:inline font-sans text-xs font-semibold">
+          {isUploading ? 'Mengunggah...' : 'Gambar'}
+        </span>
       </button>
       <input
         type="file"
@@ -142,7 +161,7 @@ export const RichTextEditor = ({ content, onChange }: { content: string, onChang
       TaskItem.configure({ nested: true }),
       Mention.configure({
         HTMLAttributes: {
-          class: 'mention bg-primary/10 text-primary font-semibold px-1 py-0.5 rounded-md cursor-pointer',
+          class: 'mention bg-[#B8C7FF]/45 text-[#1A202C] dark:text-[#F1F5F9] font-semibold px-1.5 py-0.5 rounded-md cursor-pointer',
         },
         suggestion: {
           ...getSuggestion(notes),
@@ -155,7 +174,7 @@ export const RichTextEditor = ({ content, onChange }: { content: string, onChang
       ImageExtension.configure({
         inline: false,
         HTMLAttributes: {
-          class: 'rounded-lg border border-border my-4 max-w-full h-auto',
+          class: 'rounded-xl border border-[#1A202C]/20 dark:border-[#94A3B8]/30 my-4 max-w-full h-auto',
         },
       }),
       Placeholder.configure({
@@ -166,7 +185,8 @@ export const RichTextEditor = ({ content, onChange }: { content: string, onChang
     content,
     editorProps: {
       attributes: {
-        class: 'prose prose-zinc dark:prose-invert max-w-none min-h-[200px] w-full bg-white dark:bg-[#232836] px-4 py-3 text-base text-[#1A202C] dark:text-[#F1F5F9] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 resize-none leading-relaxed',
+        class:
+          'font-sans prose prose-zinc dark:prose-invert max-w-none min-h-[190px] w-full bg-white dark:bg-[#232836] px-4 py-3.5 text-base text-[#1A202C] dark:text-[#F1F5F9] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 resize-none leading-relaxed',
       },
     },
     onUpdate: ({ editor }) => {
@@ -183,7 +203,7 @@ export const RichTextEditor = ({ content, onChange }: { content: string, onChang
   }, [editor, content]);
 
   return (
-    <div className="rounded-xl border-[1.5px] border-[#64748B] dark:border-[#94A3B8] focus-within:border-[#1A202C] dark:focus-within:border-[#F1F5F9] focus-within:ring-2 focus-within:ring-[#1A202C] dark:focus-within:ring-[#F1F5F9] overflow-hidden bg-white dark:bg-[#232836]">
+    <div className="font-sans rounded-xl border-[1.5px] border-[#64748B] dark:border-[#64748B] focus-within:border-[#1A202C] dark:focus-within:border-[#B8C7FF] focus-within:ring-2 focus-within:ring-[#1A202C]/20 dark:focus-within:ring-[#B8C7FF]/35 overflow-hidden bg-white dark:bg-[#232836] transition-colors">
       <MenuBar editor={editor} />
       <EditorContent editor={editor} />
     </div>

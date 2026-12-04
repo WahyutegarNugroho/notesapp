@@ -325,20 +325,21 @@ export default function Dashboard() {
       </div>
 
       <Dialog open={isEditorOpen} onOpenChange={(open) => !isSaving && setIsEditorOpen(open)}>
-        <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto rounded-2xl border-[1.5px] border-[#1A202C] dark:border-[#94A3B8] bg-[#FFFBF4] dark:bg-[#13161E] text-[#1A202C] dark:text-[#F1F5F9]">
-          <DialogHeader>
-            <DialogTitle className="text-2xl font-bold tracking-tight text-[#1A202C] dark:text-[#F1F5F9]">
-              Catatan Baru
-            </DialogTitle>
-            <DialogDescription className="text-[15px] text-[#4A5568] dark:text-[#CBD5E1]">
-              Tulis isi catatan, tambahkan tag, atau sisipkan lampiran media.
-            </DialogDescription>
-          </DialogHeader>
-          <NoteEditor
-            onSave={handleSaveNote}
-            onCancel={() => setIsEditorOpen(false)}
-            isSaving={isSaving}
-          />
+        <DialogContent className="sm:max-w-[700px] p-0 overflow-visible">
+          <TapeStrip />
+          <div className="max-h-[88dvh] overflow-y-auto p-6 sm:p-7 space-y-5">
+            <DialogHeader className="pr-10 pb-4 border-b border-[#1A202C]/15 dark:border-[#94A3B8]/25">
+              <DialogTitle>Catatan Baru</DialogTitle>
+              <DialogDescription>
+                Tulis isi catatan, tambahkan tag, atau sisipkan lampiran media.
+              </DialogDescription>
+            </DialogHeader>
+            <NoteEditor
+              onSave={handleSaveNote}
+              onCancel={() => setIsEditorOpen(false)}
+              isSaving={isSaving}
+            />
+          </div>
         </DialogContent>
       </Dialog>
     </DashboardLayout>
